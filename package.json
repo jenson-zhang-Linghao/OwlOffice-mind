@@ -1,0 +1,18 @@
+{
+  "name": "zhitu-mind-editor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:engine": "node scripts/build-engine.mjs"
+  },
+  "dependencies": {
+    "@svgdotjs/svg.js": "3.1.2",
+    "deepmerge": "1.5.2",
+    "eventemitter3": "4.0.7",
+    "katex": "0.16.47",
+    "uuid": "9.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
