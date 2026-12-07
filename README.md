@@ -48,3 +48,7 @@ npm run build:engine
 - `dist/xmind.mjs` 读写 XMind 压缩包。主题映射参考 Simple Mind Map 源码的 `src/parse/xmind.js`。
 - `dist/storage.mjs` 负责浏览器内的草稿恢复。
 - `dist/vendor/` 存放 JSZip 3.10.1 的浏览器构建与许可证。
+
+## 开源许可
+
+本项目采用 MIT 许可证。[查看许可证](LICENSE)
