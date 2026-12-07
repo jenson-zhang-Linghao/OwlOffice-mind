@@ -6,6 +6,7 @@ import { defaultLayout, layoutById, layoutGroups } from './layouts.mjs';
 import { frameSpan } from './annotations.mjs';
 
 const $ = id => document.getElementById(id);
+const demoMode = new URLSearchParams(location.search).get('demo') === '1';
 const canvas = $('map-canvas');
 const outline = $('outline');
 const stage = canvas.parentElement;
@@ -243,6 +244,7 @@ function saveStatus(state, message) {
 function renderFileStatus() {
   if (writingFile) saveStatus('saving', '正在写入文件');
   else if (workspace.fileSaved) saveStatus('saved', '已保存到文件');
+  else if (demoMode) saveStatus('demo', '演示模式');
   else saveStatus('unsaved', '未保存到文件');
 }
 
@@ -263,6 +265,7 @@ function toast(message, error = false) {
 }
 
 async function persist(archiveChanged = false) {
+  if (demoMode) return;
   archiveDirty ||= archiveChanged;
   const revision = ++saveRevision;
   try {
@@ -2447,7 +2450,7 @@ function initEngine() {
 
 async function start() {
   try {
-    const restored = await loadWorkspace();
+    const restored = demoMode ? {} : await loadWorkspace();
     workspace = restored.document;
     originalArchive = restored.archive ?? null;
     activeFile = restored.file ?? null;
@@ -2456,6 +2459,7 @@ async function start() {
     toast('浏览器草稿不可用，请保存 XMind 文件。', true);
   }
   workspace ??= exampleDocument();
+  if (demoMode) document.title = '脑图编辑器 · 在线演示';
   $('document-title').value = workspace.title;
   bindOutlineVisibility();
   bindRibbon();
