@@ -69,7 +69,19 @@ flowchart LR
 
 ## 本地运行与开发
 
-用 Python 启动仓库中的静态站点，然后打开本地地址。[简体中文](http://127.0.0.1:49382/) · [English](http://127.0.0.1:49382/en/)
+### 通过 npm 启动
+
+安装 Node.js 22 或更新版本后，运行以下命令启动本地编辑器。
+
+```sh
+npx @hump-office/mind
+```
+
+在浏览器打开 [简体中文](http://127.0.0.1:49382/) 或 [English](http://127.0.0.1:49382/en/)。如果默认端口被占用，可以用 `npx @hump-office/mind --port 8080` 更换端口。
+
+### 从源码运行
+
+用 Python 启动仓库中的静态站点。
 
 ```sh
 git clone https://github.com/jenson-zhang-Linghao/hump-office-mind.git

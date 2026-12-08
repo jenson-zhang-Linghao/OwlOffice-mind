@@ -1,21 +1,47 @@
 {
-  "name": "zhitu-mind-editor",
+  "name": "@hump-office/mind",
   "version": "0.1.0",
-  "private": true,
+  "description": "Bilingual mind map editor for opening, editing, and saving XMind files in your browser.",
   "license": "MIT",
+  "homepage": "https://jenson-zhang-linghao.github.io/hump-office-mind/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jenson-zhang-Linghao/hump-office-mind.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jenson-zhang-Linghao/hump-office-mind/issues"
+  },
+  "keywords": ["mind-map", "mind-mapping", "xmind", "editor", "diagram", "cli"],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "hump-office-mind": "bin/hump-office-mind.mjs"
+  },
+  "files": [
+    "bin/hump-office-mind.mjs",
+    "dist/",
+    "docs/screenshots/",
+    "engine/LICENSE",
+    "README.en.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
+    "start": "node bin/hump-office-mind.mjs",
     "build": "npm run build:engine && npm run build:locales",
     "build:engine": "node scripts/build-engine.mjs",
-    "build:locales": "node scripts/build-locales.mjs"
+    "build:locales": "node scripts/build-locales.mjs",
+    "prepack": "npm run build"
   },
-  "dependencies": {
+  "devDependencies": {
     "@svgdotjs/svg.js": "3.1.2",
     "deepmerge": "1.5.2",
+    "esbuild": "0.28.2",
     "eventemitter3": "4.0.7",
     "katex": "0.16.47",
     "uuid": "9.0.0"
-  },
-  "devDependencies": {
-    "esbuild": "0.28.2"
   }
 }

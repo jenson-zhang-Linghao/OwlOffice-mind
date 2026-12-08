@@ -47,7 +47,19 @@ GitHub Pages serves the static application. The browser parses, edits, and packa
 
 ## Run locally
 
-Clone the repository and serve `dist/` over HTTP. [Local English editor](http://127.0.0.1:49382/en/) · [Local Chinese editor](http://127.0.0.1:49382/)
+### Run with npm
+
+With Node.js 22 or later, run the following command to start the editor on your machine.
+
+```sh
+npx @hump-office/mind
+```
+
+Open the [English editor](http://127.0.0.1:49382/en/) or the [Chinese editor](http://127.0.0.1:49382/). Use `npx @hump-office/mind --port 8080` to select a different port.
+
+### Run from source
+
+Clone the repository and serve `dist/` over HTTP.
 
 ```sh
 git clone https://github.com/jenson-zhang-Linghao/hump-office-mind.git
