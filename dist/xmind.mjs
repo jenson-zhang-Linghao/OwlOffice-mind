@@ -1,3 +1,4 @@
+import { translate as t } from './i18n.mjs?v=bilingual-1';
 // Simple Mind Map's XMind adapter defines the JSON/XML containers and topic mapping.
 // Retain the original modern archive so editing a topic need not rebuild its other fields.
 import { markersById, xmindMarkerByIcon } from './engine/mind-map.mjs?v=canvas-gestures-1';
@@ -177,19 +178,19 @@ function object(value) {
 
 async function readZip(input) {
   const size = input.byteLength ?? input.size;
-  if (size > MAX_ARCHIVE) throw new Error('文件超过 25 MB，无法打开。');
+  if (size > MAX_ARCHIVE) throw new Error(t('文件超过 25 MB，无法打开。'));
   let zip;
   try {
     zip = await globalThis.JSZip.loadAsync(input);
   } catch {
-    throw new Error('文件不是有效的 XMind 压缩包。');
+    throw new Error(t('文件不是有效的 XMind 压缩包。'));
   }
 
   const files = Object.values(zip.files);
   // JSZip exposes the central-directory sizes on loaded entries before decompression.
   const expanded = files.reduce((size, file) => size + (file._data?.uncompressedSize ?? 0), 0);
   if (files.length > 5000 || expanded > MAX_EXPANDED) {
-    throw new Error('文件解压后过大，无法打开。');
+    throw new Error(t('文件解压后过大，无法打开。'));
   }
   return zip;
 }
@@ -201,7 +202,7 @@ async function readJson(zip, name, fallback) {
     return JSON.parse(await entry.async('string'));
   } catch {
     if (fallback !== undefined) return fallback;
-    throw new Error('XMind 文件内容已损坏。');
+    throw new Error(t('XMind 文件内容已损坏。'));
   }
 }
 
@@ -279,8 +280,8 @@ function readTopicInsertions(topic, data, zip, tasks, imageCache) {
 
 function readSheetTopics(sheet, zip, tasks, imageCache, count) {
   function readTopic(topic, depth) {
-    if (++count.total > MAX_TOPICS || depth > 100) throw new Error('主题数量或嵌套层数超过可编辑范围。');
-    if (!object(topic)) throw new Error('XMind 文件含有无效的主题。');
+    if (++count.total > MAX_TOPICS || depth > 100) throw new Error(t('主题数量或嵌套层数超过可编辑范围。'));
+    if (!object(topic)) throw new Error(t('XMind 文件含有无效的主题。'));
     const uid = newId();
     const properties = topic.style?.properties ?? {};
     const data = {
@@ -343,12 +344,12 @@ const xlink = (element, name) => element.getAttributeNS('http://www.w3.org/1999/
   || element.getAttribute('xlink:' + name);
 
 function parseLegacy(xmlSource) {
-  if (/<!DOCTYPE/i.test(xmlSource)) throw new Error('此 XMind 8 文件包含不支持的 XML 声明。');
+  if (/<!DOCTYPE/i.test(xmlSource)) throw new Error(t('此 XMind 8 文件包含不支持的 XML 声明。'));
   const xml = new DOMParser().parseFromString(xmlSource, 'application/xml');
-  if (xml.documentElement.localName !== 'xmap-content') throw new Error('XMind 8 文件内容已损坏。');
+  if (xml.documentElement.localName !== 'xmap-content') throw new Error(t('XMind 8 文件内容已损坏。'));
 
   function topic(element, depth) {
-    if (depth > 100) throw new Error('主题嵌套层数超过可编辑范围。');
+    if (depth > 100) throw new Error(t('主题嵌套层数超过可编辑范围。'));
     const groups = first(element, 'children');
     const subtopics = groups ? elements(groups, 'topics') : [];
     const attached = subtopics.filter(group => group.getAttribute('type') === 'attached');
@@ -395,16 +396,16 @@ function parseLegacy(xmlSource) {
 }
 
 export async function importXmind(input, filename) {
-  if ((input.size ?? input.byteLength) > MAX_ARCHIVE) throw new Error('文件超过 25 MB，无法打开。');
+  if ((input.size ?? input.byteLength) > MAX_ARCHIVE) throw new Error(t('文件超过 25 MB，无法打开。'));
   const archive = input instanceof ArrayBuffer ? input : await input.arrayBuffer();
   const zip = await readZip(archive);
   const legacy = !zip.file('content.json');
   const xml = zip.file('content.xml') ?? zip.file('/content.xml');
-  if (legacy && !xml) throw new Error('文件缺少 XMind 主题数据。');
+  if (legacy && !xml) throw new Error(t('文件缺少 XMind 主题数据。'));
 
   const source = legacy ? parseLegacy(await xml.async('string')) : await readJson(zip, 'content.json');
   if (!Array.isArray(source) || !source.length || source.length > 60) {
-    throw new Error('文件没有可用的画布，或画布数量过多。');
+    throw new Error(t('文件没有可用的画布，或画布数量过多。'));
   }
 
   const tasks = [];
@@ -412,13 +413,13 @@ export async function importXmind(input, filename) {
   const count = { total: 0 };
   const metadata = legacy ? {} : await readJson(zip, 'metadata.json', {});
   const sheets = source.map((sheet, index) => {
-    if (!object(sheet) || !object(sheet.rootTopic)) throw new Error('文件中存在缺少中心主题的画布。');
+    if (!object(sheet) || !object(sheet.rootTopic)) throw new Error(t('文件中存在缺少中心主题的画布。'));
     const storedTheme = asList(sheet.extensions).find(item => item?.provider === DIAGRAM_THEME_PROVIDER);
     const variant = asList(sheet.rootTopic.extensions).find(item => item?.provider === LAYOUT_VARIANT_PROVIDER);
     return {
       id: newId(),
       xmindId: text(sheet.id) || newId(),
-      title: text(sheet.title) || '画布 ' + (index + 1),
+      title: text(sheet.title) || t('画布 {count}', { count: index + 1 }),
       layout: layoutForXmind(sheet.rootTopic.structureClass, variant?.content),
       layoutChanged: false,
       theme: storedTheme ? diagramThemeId(storedTheme.content) : undefined,
@@ -705,7 +706,7 @@ export async function exportXmind(document, archive) {
   const activeIndex = document.sheets.findIndex(sheet => sheet.id === document.activeSheetId);
   zip.file('content.json', JSON.stringify(sheets));
   zip.file('metadata.json', JSON.stringify({
-    dataStructureVersion: '2', layoutEngineVersion: '3', creator: { name: '脑图编辑器' },
+    dataStructureVersion: '2', layoutEngineVersion: '3', creator: { name: t('脑图编辑器') },
     ...metadata, activeSheetId: sheets[Math.max(0, activeIndex)].id
   }));
   const entries = { ...manifest?.['file-entries'], 'content.json': {}, 'metadata.json': {} };

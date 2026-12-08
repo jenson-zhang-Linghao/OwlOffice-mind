@@ -4,7 +4,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build:engine": "node scripts/build-engine.mjs"
+    "build": "npm run build:engine && npm run build:locales",
+    "build:engine": "node scripts/build-engine.mjs",
+    "build:locales": "node scripts/build-locales.mjs"
   },
   "dependencies": {
     "@svgdotjs/svg.js": "3.1.2",

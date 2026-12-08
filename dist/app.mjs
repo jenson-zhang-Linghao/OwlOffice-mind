@@ -1,6 +1,7 @@
+import { language, translate as t } from './i18n.mjs?v=bilingual-1';
 import MindMap, { extraMarkerGroups, getSelectedSiblingRanges, markerGroups, markersById, renderFormula } from './engine/mind-map.mjs?v=canvas-gestures-1';
-import { exportXmind, importXmind, newId, webLink } from './xmind.mjs?v=theme-defaults-1';
-import { loadWorkspace, saveWorkspace } from './storage.mjs';
+import { exportXmind, importXmind, newId, webLink } from './xmind.mjs?v=bilingual-1';
+import { loadWorkspace, saveWorkspace } from './storage.mjs?v=bilingual-1';
 import { defaultDiagramTheme, diagramThemeGroups, diagramThemeId, diagramThemes, fontFamily } from './themes.mjs?v=theme-defaults-1';
 import { defaultLayout, layoutById, layoutGroups } from './layouts.mjs';
 import { frameSpan } from './annotations.mjs';
@@ -24,7 +25,7 @@ const nodeStyleToggleValues = { fontWeight: ['normal', 'bold'], fontStyle: ['nor
 const tagSeparators = /[,，;；\r\n]/u;
 const xmindPicker = {
   id: 'xmind',
-  types: [{ description: 'XMind 脑图', accept: { 'application/vnd.xmind.workbook': ['.xmind'] } }],
+  types: [{ description: t('XMind 脑图'), accept: { 'application/vnd.xmind.workbook': ['.xmind'] } }],
   excludeAcceptAllOption: true
 };
 
@@ -78,7 +79,7 @@ const fontGroups = [
 const fontChoices = fontGroups.flatMap(([, options]) => options);
 const fontFamilies = new Map([['system', fontFamily], ...fontChoices.map(([id, , family]) => [id, family])]);
 const fontPresets = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 28, 30, 32, 36, 40, 42, 48, 54, 60, 66, 72, 80, 96, 112, 128, 144];
-const fontSizeLabel = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+const fontSizeLabel = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
 const fontFamilySelectors = [$('font-family'), $('node-font-family')];
 const fontSizeSelectors = [$('font-size'), $('node-font-size')];
 
@@ -115,17 +116,17 @@ function renderFontSize(select, value) {
 
 function bindFontControls() {
   for (const select of fontFamilySelectors) {
-    const imported = new Option('文件字体', 'imported');
+    const imported = new Option(t('文件字体'), 'imported');
     imported.dataset.importedFont = '';
     imported.disabled = true;
     imported.hidden = true;
     const groups = fontGroups.map(([label, options]) => {
       const group = document.createElement('optgroup');
-      group.label = label;
-      group.append(...options.map(([id, name]) => new Option(name, id)));
+      group.label = t(label);
+      group.append(...options.map(([id, name]) => new Option(t(name), id)));
       return group;
     });
-    select.append(new Option('系统字体', 'system'), ...groups, imported);
+    select.append(new Option(t('系统字体'), 'system'), ...groups, imported);
     select.addEventListener('change', () => {
       const family = fontFamilies.get(select.value);
       if (selected && !switching && family) {
@@ -144,7 +145,7 @@ function bindFontControls() {
   }
 
   for (const select of fontSizeSelectors) {
-    select.append(...fontPresets.map(size => new Option(String(size), String(size))), new Option('自定义…', 'custom'));
+    select.append(...fontPresets.map(size => new Option(String(size), String(size))), new Option(t('自定义…'), 'custom'));
     select.addEventListener('change', () => {
       if (!selected || switching) return;
       if (select.value !== 'custom') {
@@ -197,14 +198,14 @@ function sheet(title, root = topic(title)) {
 }
 
 function blankDocument(title, root) {
-  const first = sheet('画布 1', root ?? topic(title));
+  const first = sheet(t('画布 {count}', { count: 1 }), root ?? topic(title));
   return { title, sheets: [first], activeSheetId: first.id, source: 'new' };
 }
 
 function exampleDocument() {
   const branch = (name, names, fillColor, color, lineColor) =>
-    topic(name, names.map(text => topic(text)), { fillColor, color, lineColor });
-  return blankDocument('新产品发布', topic('新产品发布', [
+    topic(t(name), names.map(text => topic(t(text))), { fillColor, color, lineColor });
+  return blankDocument(t('新产品发布'), topic(t('新产品发布'), [
     branch('产品准备', ['需求确认', '发布版本', '验收测试'], '#dcece3', '#235b45', '#78a88c'),
     branch('发布策略', ['目标用户', '核心卖点', '渠道规划'], '#eae3f5', '#5d4081', '#a389bf'),
     branch('传播计划', ['上线公告', '社交媒体', '内容素材'], '#f6e8d9', '#7e4927', '#c9976a'),
@@ -242,10 +243,10 @@ function saveStatus(state, message) {
 }
 
 function renderFileStatus() {
-  if (writingFile) saveStatus('saving', '正在写入文件');
-  else if (workspace.fileSaved) saveStatus('saved', '已保存到文件');
-  else if (demoMode) saveStatus('demo', '演示模式');
-  else saveStatus('unsaved', '未保存到文件');
+  if (writingFile) saveStatus('saving', t('正在写入文件'));
+  else if (workspace.fileSaved) saveStatus('saved', t('已保存到文件'));
+  else if (demoMode) saveStatus('demo', t('演示模式'));
+  else saveStatus('unsaved', t('未保存到文件'));
 }
 
 function markEdited() {
@@ -277,8 +278,10 @@ async function persist(archiveChanged = false) {
       archiveDirty = false;
       activeFileDirty = false;
     }
+    return true;
   } catch {
-    if (revision === 1) toast('浏览器草稿不可用，请保存 XMind 文件。', true);
+    if (revision === 1) toast(t('浏览器草稿不可用，请保存 XMind 文件。'), true);
+    return false;
   }
 }
 
@@ -300,7 +303,7 @@ function renderOutline() {
   function visit(node, depth, visible, branchColor) {
     count++;
     const color = node.data.lineColor || node.data.fillColor || branchColor;
-    const title = node.data.text.trim() || '未命名主题';
+    const title = node.data.text.trim() || t('未命名主题');
     if ((visible && !search) || (search && title.toLocaleLowerCase().includes(search))) {
       const row = document.createElement('div');
       row.className = 'tree-row';
@@ -314,7 +317,7 @@ function renderOutline() {
         toggle.className = 'tree-fold';
         const expanded = node.data.expand !== false;
         toggle.setAttribute('aria-expanded', String(expanded));
-        toggle.setAttribute('aria-label', (expanded ? '折叠 ' : '展开 ') + title);
+        toggle.setAttribute('aria-label', t(expanded ? '折叠 {title}' : '展开 {title}', { title }));
         toggle.append(icon('chevron'));
         toggle.addEventListener('click', () => {
           const rendered = mindMap.renderer.findNodeByUid(node.data.uid);
@@ -351,12 +354,12 @@ function renderOutline() {
     node.children.forEach(child => visit(child, depth + 1, visible && node.data.expand !== false, color));
   }
   visit(root, 0, true);
-  $('total-nodes').textContent = count + ' 个';
-  $('status-topic-count').textContent = count + ' 个主题';
+  $('total-nodes').textContent = t('{count} 个', { count });
+  $('status-topic-count').textContent = t('{count} 个主题', { count });
   if (!list.childNodes.length) {
     const empty = document.createElement('p');
     empty.className = 'no-results';
-    empty.textContent = '没有匹配的主题。';
+    empty.textContent = t('没有匹配的主题。');
     list.append(empty);
   }
   outline.replaceChildren(list);
@@ -420,7 +423,7 @@ function renderTagSuggestions() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tag-suggestion';
-    button.setAttribute('aria-label', '添加标签 ' + tag);
+    button.setAttribute('aria-label', t('添加标签 {tag}', { tag }));
     button.append(icon('add'), tag);
     button.addEventListener('click', () => addTagsFromContent([tag]));
     return button;
@@ -470,8 +473,8 @@ function renderTags(node) {
     label.textContent = tag;
     const remove = document.createElement('button');
     remove.type = 'button';
-    remove.setAttribute('aria-label', '移除标签 ' + tag);
-    remove.title = '移除标签 ' + tag;
+    remove.setAttribute('aria-label', t('移除标签 {tag}', { tag }));
+    remove.title = t('移除标签 {tag}', { tag });
     remove.append(icon('close'));
     remove.addEventListener('click', () => {
       if (switching || selected?.getData('uid') !== node.uid) return;
@@ -485,7 +488,7 @@ function renderTags(node) {
 }
 
 function updateNoteCount(input, id) {
-  $(id).textContent = `${Array.from(input.value).length} 字`;
+  $(id).textContent = t('{count} 字', { count: Array.from(input.value).length });
 }
 
 function renderNoteInfo() {
@@ -502,7 +505,9 @@ function markerButton(marker, { remove = false, batch = false } = {}) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'marker-option';
-  const label = (remove ? '移除' : '') + marker.label;
+  const numbered = /^(.*) (\d+)$/.exec(marker.label);
+  const name = numbered ? t(numbered[1]) + ' ' + numbered[2] : t(marker.label);
+  const label = remove ? t('移除{item}', { item: name }) : name;
   button.title = label;
   button.setAttribute('aria-label', label);
   let graphic;
@@ -579,7 +584,7 @@ function renderTopicColors(node) {
     const hex = /^#[\da-f]{3}$/i.test(effective) ? effective.replace(/([\da-f])/gi, '$1$1') : effective;
     input.value = /^#[\da-f]{6}$/i.test(hex) ? hex : input.defaultValue;
     input.toggleAttribute('data-inherited', node[field] === undefined);
-    input.title = node[field] ?? '默认或继承色';
+    input.title = node[field] ?? t('默认或继承色');
   }
 }
 
@@ -628,7 +633,7 @@ function renderNodeTheme(node) {
   const fill = String(node?.fillColor ?? '').toLowerCase();
   const preset = swatches.find(([, color]) => color === fill);
   const inherited = !nodeThemeColors.some(field => node?.[field] !== undefined);
-  $('current-node-theme').textContent = preset?.[0] ?? (inherited ? '默认' : '自定义');
+  $('current-node-theme').textContent = t(preset?.[0] ?? (inherited ? '默认' : '自定义'));
   $('node-theme-trigger').style.setProperty('--theme-line', preset?.[1] ?? '#527184');
   for (const button of $('palette').children) {
     button.setAttribute('aria-pressed', String(button.dataset.color ? button.dataset.color === fill : inherited));
@@ -700,7 +705,7 @@ function renderNodeControls() {
     return;
   }
   renderNodeStyles();
-  $('pick-node-image').textContent = node.image ? '更换图片' : '添加图片';
+  $('pick-node-image').textContent = t(node.image ? '更换图片' : '添加图片');
   $('remove-node-image').hidden = !node.image;
   for (const [id, value] of [['node-title', node.text], ['node-note', node.note], ['node-link', node.hyperlink]]) {
     const field = $(id);
@@ -727,8 +732,8 @@ function addSheet(after = null) {
   syncRoot();
   const titles = new Set(workspace.sheets.map(item => item.title));
   let number = workspace.sheets.length + 1;
-  while (titles.has('画布 ' + number)) number++;
-  const newSheet = sheet('画布 ' + number, topic('中心主题'));
+  while (titles.has(t('画布 {count}', { count: number }))) number++;
+  const newSheet = sheet(t('画布 {count}', { count: number }), topic(t('中心主题')));
   workspace.sheets.splice(index, 0, newSheet);
   workspace.activeSheetId = newSheet.id;
   markEdited();
@@ -743,7 +748,7 @@ function sheetTab(item) {
 function renderSheets() {
   const activeIndex = workspace.sheets.findIndex(item => item.id === workspace.activeSheetId);
   const count = $('status-sheet-count');
-  count.textContent = `画布 ${activeIndex + 1} / ${workspace.sheets.length}`;
+  count.textContent = t('画布 {index} / {total}', { index: activeIndex + 1, total: workspace.sheets.length });
   count.title = currentSheet().title;
   const list = $('sheets');
   list.replaceChildren(...workspace.sheets.map(item => {
@@ -771,8 +776,8 @@ function renderSheets() {
   const add = document.createElement('button');
   add.type = 'button';
   add.className = 'icon-button';
-  add.title = '添加画布';
-  add.setAttribute('aria-label', '添加画布');
+  add.title = t('添加画布');
+  add.setAttribute('aria-label', t('添加画布'));
   add.append(icon('add'));
   add.addEventListener('click', () => addSheet());
   list.append(add);
@@ -780,7 +785,7 @@ function renderSheets() {
 
 function renderLayout() {
   const layout = layoutById.get(currentSheet().layout) ?? layoutById.get(defaultLayout);
-  $('current-layout').textContent = layout.label;
+  $('current-layout').textContent = t(layout.label);
   $('layout-trigger').disabled = switching;
   for (const button of $('layout-options').querySelectorAll('[data-layout]')) {
     button.setAttribute('aria-pressed', String(button.dataset.layout === layout.id));
@@ -835,7 +840,7 @@ function bindLayoutPicker() {
     const group = document.createElement('section');
     group.className = 'layout-option-group';
     const heading = document.createElement('h3');
-    heading.textContent = label;
+    heading.textContent = t(label);
     const grid = document.createElement('div');
     grid.className = 'layout-option-grid';
     for (const layout of layouts) {
@@ -843,7 +848,7 @@ function bindLayoutPicker() {
       button.type = 'button';
       button.className = 'layout-option';
       button.dataset.layout = layout.id;
-      button.append(layoutPreview(layout), layout.label);
+      button.append(layoutPreview(layout), t(layout.label));
       grid.append(button);
     }
     group.append(heading, grid);
@@ -884,7 +889,7 @@ function renderDiagramTheme() {
   trigger.style.setProperty('--theme-canvas', theme.canvas);
   trigger.style.setProperty('--theme-line', theme.config.lineColor);
   trigger.disabled = switching;
-  $('current-diagram-theme').textContent = theme.label;
+  $('current-diagram-theme').textContent = t(theme.label);
   for (const card of $('diagram-theme-picker').querySelectorAll('[data-diagram-theme]')) {
     card.setAttribute('aria-pressed', String(card.dataset.diagramTheme === id));
   }
@@ -900,7 +905,7 @@ function bindDiagramThemes() {
   const thumbnail = $('diagram-theme-thumbnail');
   const defaultButton = $('default-diagram-theme');
   defaultButton.dataset.diagramTheme = defaultDiagramTheme;
-  defaultButton.title = '恢复为' + diagramThemes[defaultDiagramTheme].label;
+  defaultButton.title = t('恢复为{theme}', { theme: t(diagramThemes[defaultDiagramTheme].label) });
 
   for (const { id: group, label } of diagramThemeGroups) {
     const tab = document.createElement('button');
@@ -910,7 +915,7 @@ function bindDiagramThemes() {
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-selected', 'false');
     tab.tabIndex = -1;
-    tab.textContent = label;
+    tab.textContent = t(label);
     tabs.push(tab);
     tabList.append(tab);
 
@@ -948,7 +953,7 @@ function bindDiagramThemes() {
       }
       const caption = document.createElement('span');
       caption.className = 'diagram-theme-card-label';
-      caption.append(icon('check'), theme.label);
+      caption.append(icon('check'), t(theme.label));
       card.append(preview, caption);
       panel.append(card);
     }
@@ -1260,7 +1265,7 @@ function bindInsertField(menu, field, property) {
     selection.mixed = values.size > 1;
     selection.edited = false;
     field.value = values.size === 1 ? values.values().next().value : '';
-    field.placeholder = selection.mixed ? '所选节点内容不同，输入后统一替换' : placeholder;
+    field.placeholder = selection.mixed ? t('所选节点内容不同，输入后统一替换') : placeholder;
     field.setCustomValidity('');
   });
   field.addEventListener('input', () => {
@@ -1346,7 +1351,7 @@ function bindSheetContextMenu() {
     $('sheet-context-title').textContent = target.title;
     const last = workspace.sheets.length === 1;
     remove.setAttribute('aria-disabled', String(last));
-    remove.title = last ? '至少保留一个画布' : '';
+    remove.title = last ? t('至少保留一个画布') : '';
     opener.focus({ preventScroll: true });
     menu.showPopover();
     opener.setAttribute('aria-expanded', 'true');
@@ -1398,7 +1403,7 @@ function bindSheetContextMenu() {
     event.preventDefault();
     const title = name.value.trim();
     if (!title) {
-      name.setCustomValidity('请输入画布名称。');
+      name.setCustomValidity(t('请输入画布名称。'));
       name.reportValidity();
       return;
     }
@@ -1426,7 +1431,7 @@ function bindSheetContextMenu() {
     const item = target;
     const containingWorkspace = workspace;
     menu.hidePopover();
-    $('delete-sheet-detail').textContent = `“${item.title}”及其中的所有主题将被删除。`;
+    $('delete-sheet-detail').textContent = t('“{title}”及其中的所有主题将被删除。', { title: item.title });
     deleteDialog.returnValue = '';
     const result = new Promise(resolve => {
       deleteDialog.addEventListener('close', () => resolve(deleteDialog.returnValue), { once: true });
@@ -1507,11 +1512,11 @@ function bindNodeContextMenu() {
     const count = mindMap.renderer.activeNodeList.length;
     const scope = $('node-context-scope');
     scope.hidden = count < 2;
-    scope.textContent = `${count} 个节点`;
+    scope.textContent = t('{count} 个节点', { count });
     for (const { trigger, item, label, text } of entries) {
       item.setAttribute('aria-disabled', String(trigger.disabled));
       const pressedLabel = trigger.getAttribute('aria-pressed') === 'true' && pressedLabels[trigger.id];
-      label.textContent = pressedLabel || text;
+      label.textContent = pressedLabel ? t(pressedLabel) : text;
     }
     position = { x, y };
     canvas.focus({ preventScroll: true });
@@ -1560,7 +1565,7 @@ function bindRibbon() {
     if (!expanded) closeRibbonMenus();
     ribbon.hidden = !expanded;
     toggle.setAttribute('aria-expanded', String(expanded));
-    const label = expanded ? '折叠工具栏' : '展开工具栏';
+    const label = t(expanded ? '折叠工具栏' : '展开工具栏');
     toggle.setAttribute('aria-label', label);
     toggle.title = label;
   }
@@ -1650,7 +1655,7 @@ async function chooseFile() {
     if (handle) file = await handle.getFile();
   } catch (error) {
     if (error.name === 'SecurityError') $('file').click();
-    else if (error.name !== 'AbortError') toast('无法读取选中的文件。', true);
+    else if (error.name !== 'AbortError') toast(t('无法读取选中的文件。'), true);
   } finally {
     lockFiles(false);
   }
@@ -1661,18 +1666,18 @@ async function openFile(file, handle) {
   if (!file || filePending || switching) return;
   lockFiles(true);
   try {
-    if (!file.name.toLowerCase().endsWith('.xmind')) throw new Error('请选择 .xmind 文件。');
+    if (!file.name.toLowerCase().endsWith('.xmind')) throw new Error(t('请选择 .xmind 文件。'));
     const loaded = await importXmind(file, file.name);
-    if (!await confirmReplace('打开文件并替换当前脑图？')) return;
+    if (!await confirmReplace(t('打开文件并替换当前脑图？'))) return;
     loaded.document.fileSaved = true;
     replaceDocument(loaded.document, loaded.archive, handle ? fileReference(handle, file) : null);
     preserveWarning = true;
     const message = loaded.document.source === 'legacy'
-      ? '已打开 XMind 8 文件，保存时会使用现代 XMind 格式。'
-      : '已打开 ' + loaded.document.sheets.length + ' 个画布。';
+      ? t('已打开 XMind 8 文件，保存时会使用现代 XMind 格式。')
+      : t('已打开 {count} 个画布。', { count: loaded.document.sheets.length });
     toast(message);
   } catch (error) {
-    toast(error.message || '无法打开此 XMind 文件。', true);
+    toast(error.message || t('无法打开此 XMind 文件。'), true);
   } finally {
     lockFiles(false);
   }
@@ -1693,7 +1698,7 @@ async function saveFile(saveAs = false) {
   if (filePending || switching) return;
   if (document.activeElement?.matches('input, textarea')) document.activeElement.blur();
   commitCanvasText();
-  const filename = (workspace.title.replace(/[\\/:*?"<>|]/g, '_').replace(/\.xmind$/i, '').trim() || '未命名脑图') + '.xmind';
+  const filename = (workspace.title.replace(/[\\/:*?"<>|]/g, '_').replace(/\.xmind$/i, '').trim() || t('未命名脑图')) + '.xmind';
   const current = saveAs ? null : activeFile;
   let handle = current?.handle;
   lockFiles(true);
@@ -1702,7 +1707,7 @@ async function saveFile(saveAs = false) {
   try {
     if (handle) {
       const access = await handle.requestPermission({ mode: 'readwrite' });
-      if (access !== 'granted') throw new Error('写入权限未获授权，可以使用“另存为”。');
+      if (access !== 'granted') throw new Error(t('写入权限未获授权，可以使用“另存为”。'));
     } else if (canPickFile('showSaveFilePicker')) {
       try {
         handle = await window.showSaveFilePicker({ ...xmindPicker, suggestedName: filename });
@@ -1720,7 +1725,7 @@ async function saveFile(saveAs = false) {
       if (current) {
         const disk = await handle.getFile();
         if (disk.lastModified !== current.lastModified || disk.size !== current.size) {
-          throw new Error('磁盘上的文件已被修改，可以使用“另存为”保留当前编辑。');
+          throw new Error(t('磁盘上的文件已被修改，可以使用“另存为”保留当前编辑。'));
         }
       }
       await blob.stream().pipeTo(await handle.createWritable({ mode: 'exclusive' }));
@@ -1730,19 +1735,19 @@ async function saveFile(saveAs = false) {
         workspace.title = handle.name.replace(/\.xmind$/i, '');
         $('document-title').value = workspace.title;
       }
-      toast('已保存 ' + handle.name);
+      toast(t('已保存 {fileName}', { fileName: handle.name }));
     } else {
       downloadFile(blob, filename);
-      toast('已提交 XMind 文件下载。');
+      toast(t('已提交 XMind 文件下载。'));
     }
     if (handle && revision === editRevision) workspace.fileSaved = true;
     await persist();
   } catch (error) {
     if (error.name !== 'AbortError') {
       console.error(error);
-      toast(error.name === 'NotFoundError' ? '原文件已移动或删除，请使用“另存为”。'
-        : error instanceof DOMException ? '无法写入文件，请尝试“另存为”。'
-          : error.message || '保存失败，请重新尝试。', true);
+      toast(error.name === 'NotFoundError' ? t('原文件已移动或删除，请使用“另存为”。')
+        : error instanceof DOMException ? t('无法写入文件，请尝试“另存为”。')
+          : error.message || t('保存失败，请重新尝试。'), true);
     }
   } finally {
     writingFile = false;
@@ -1754,8 +1759,8 @@ async function saveFile(saveAs = false) {
 function bindFileActions() {
   $('new-document').addEventListener('click', async () => {
     if (switching || filePending) return;
-    if (!await confirmReplace('新建并替换当前脑图？')) return;
-    replaceDocument(blankDocument('未命名脑图'), null);
+    if (!await confirmReplace(t('新建并替换当前脑图？'))) return;
+    replaceDocument(blankDocument(t('未命名脑图')), null);
     preserveWarning = false;
   });
   $('import').addEventListener('click', chooseFile);
@@ -1768,7 +1773,7 @@ function bindFileActions() {
   $('save-as').addEventListener('click', () => saveFile(true));
   $('document-title').addEventListener('change', () => {
     const input = $('document-title');
-    input.value = input.value.trim() || '未命名脑图';
+    input.value = input.value.trim() || t('未命名脑图');
     if (input.value === workspace.title) return;
     workspace.title = input.value;
     markEdited();
@@ -1863,7 +1868,7 @@ function bindNoteEditor() {
     if (!selected || switching) return;
     targetId = selected.getData('uid');
     applyNote(selected, input.value);
-    $('note-dialog-topic').textContent = selected.getData('text') || '未命名主题';
+    $('note-dialog-topic').textContent = selected.getData('text') || t('未命名主题');
     expandedInput.value = input.value;
     updateNoteCount(expandedInput, 'note-dialog-count');
     showNodeContentDialog(dialog, 'expand-note');
@@ -1915,7 +1920,7 @@ function bindTagEditor() {
 function bindMarkerEditor() {
   const category = $('marker-category');
   const dialog = $('marker-dialog');
-  category.replaceChildren(...markerGroups.map(group => new Option(group.name, group.type)));
+  category.replaceChildren(...markerGroups.map(group => new Option(t(group.name), group.type)));
   $('quick-flags').replaceChildren(...markerGroups[0].list.slice(0, 6).map(item => markerButton(markersById.get('colorflag_' + item.name))));
 
   function showCategory() {
@@ -1942,7 +1947,7 @@ function bindNodeIconPicker() {
       const section = document.createElement('section');
       const heading = document.createElement('h3');
       heading.id = 'node-icon-group-' + type;
-      heading.textContent = type === 'flag' ? '旗帜' : group.name;
+      heading.textContent = t(type === 'flag' ? '旗帜' : group.name);
       const options = document.createElement('div');
       options.className = 'marker-options';
       options.setAttribute('role', 'group');
@@ -2058,7 +2063,7 @@ function bindNodeImage() {
     if (!file || !request || switching) return;
     if (!['image/png', 'image/jpeg', 'image/gif', 'image/webp'].includes(file.type) || file.size > 3 * 1024 * 1024) {
       if (pending === request) pending = undefined;
-      toast('请选择不超过 3 MB 的 PNG、JPEG、GIF 或 WebP 图片。', true);
+      toast(t('请选择不超过 3 MB 的 PNG、JPEG、GIF 或 WebP 图片。'), true);
       return;
     }
     try {
@@ -2080,7 +2085,7 @@ function bindNodeImage() {
         if (canvas.contains(target.group?.node)) mindMap.execCommand('SET_NODE_IMAGE', target, data);
       }
     } catch {
-      toast('无法读取这张图片。', true);
+      toast(t('无法读取这张图片。'), true);
     } finally {
       if (pending === request) pending = undefined;
     }
@@ -2103,8 +2108,8 @@ function bindAnnotations() {
     } else if (nodes.length) {
       lines.createLine(nodes);
       hint = nodes.length > 1
-        ? '点击一个未选中的节点，将所选节点连接到它。按 Esc 取消。'
-        : '点击另一个节点完成关联线，按 Esc 取消。';
+        ? t('点击一个未选中的节点，将所选节点连接到它。按 Esc 取消。')
+        : t('点击另一个节点完成关联线，按 Esc 取消。');
       relation.setAttribute('aria-pressed', 'true');
       toast(hint);
     }
@@ -2180,7 +2185,7 @@ function bindFormulaPicker() {
     preview.innerHTML = markup;
     preview.hidden = !markup;
     error.hidden = !value || !!markup;
-    error.textContent = error.hidden ? '' : '请检查 LaTeX 语法。';
+    error.textContent = error.hidden ? '' : t('请检查 LaTeX 语法。');
     const canClear = (!selection.mixed || selection.edited) && selection.nodes.some(node => node.getData('formula'));
     $('formula-submit').disabled = (!value && !canClear) || !error.hidden;
   }
@@ -2230,7 +2235,7 @@ function bindEditing() {
     const value = event.target.value.trim();
     if (value && !webLink(value)) {
       event.target.value = selected?.getData('hyperlink') || '';
-      toast('请输入以 https:// 或 http:// 开头的链接。', true);
+      toast(t('请输入以 https:// 或 http:// 开头的链接。'), true);
       return;
     }
     editNode('SET_NODE_HYPERLINK', value);
@@ -2241,7 +2246,7 @@ function bindEditing() {
     apply: (field, nodes) => {
       const value = field.value.trim();
       if (value && !webLink(value)) {
-        field.setCustomValidity('请输入以 https:// 或 http:// 开头的链接。');
+        field.setCustomValidity(t('请输入以 https:// 或 http:// 开头的链接。'));
         field.reportValidity();
         return false;
       }
@@ -2277,14 +2282,14 @@ function bindEditing() {
     button.className = 'swatch';
     button.type = 'button';
     button.dataset.color = color ?? '';
-    button.title = color ? name : '跟随当前脑图主题';
-    button.setAttribute('aria-label', name);
+    button.title = t(color ? name : '跟随当前脑图主题');
+    button.setAttribute('aria-label', t(name));
     if (color) button.style.setProperty('--swatch', color);
     const preview = document.createElement('span');
     preview.className = 'swatch-preview';
-    preview.textContent = 'Aa 主题';
+    preview.textContent = t('Aa 主题');
     preview.setAttribute('aria-hidden', 'true');
-    button.append(preview, name);
+    button.append(preview, t(name));
     button.addEventListener('click', () => {
       if (color) {
         editNode('SET_NODE_STYLES', { fillColor: color, color: '#ffffff', lineColor: color, borderColor: color });
@@ -2381,6 +2386,22 @@ function bindCanvasSelectionCursor() {
   canvas.addEventListener('pointermove', sync);
 }
 
+function bindLanguageSwitch() {
+  const link = $('language-switch');
+  const target = new URL(link.href);
+  if (demoMode) target.searchParams.set('demo', '1');
+  link.href = target.href;
+  link.addEventListener('click', async event => {
+    if (demoMode || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (switching || filePending) return;
+    commitCanvasText();
+    syncRoot();
+    if (!await persist() && !confirm(t('草稿未能保存。仍要切换语言吗？'))) return;
+    location.assign(link.href);
+  });
+}
+
 function initEngine() {
   const sheet = currentSheet();
   mindMap = new MindMap({
@@ -2399,8 +2420,10 @@ function initEngine() {
     panFromCanvasAndRoot: true,
     useLeftKeySelectionRightKeyDrag: true,
     selectTranslateStep: 0,
-    defaultInsertSecondLevelNodeText: '新主题',
-    defaultInsertBelowSecondLevelNodeText: '新主题'
+    defaultAssociativeLineText: t('关联'),
+    defaultGeneralizationText: t('概要'),
+    defaultInsertSecondLevelNodeText: t('新主题'),
+    defaultInsertBelowSecondLevelNodeText: t('新主题')
   });
   keepRedoAfterSelection(mindMap.command);
 
@@ -2456,10 +2479,10 @@ async function start() {
     activeFile = restored.file ?? null;
     preserveWarning = !!workspace;
   } catch {
-    toast('浏览器草稿不可用，请保存 XMind 文件。', true);
+    toast(t('浏览器草稿不可用，请保存 XMind 文件。'), true);
   }
   workspace ??= exampleDocument();
-  if (demoMode) document.title = '脑图编辑器 · 在线演示';
+  if (demoMode) document.title = t('脑图编辑器 · 在线演示');
   $('document-title').value = workspace.title;
   bindOutlineVisibility();
   bindRibbon();
@@ -2486,6 +2509,7 @@ async function start() {
   bindFormulaPicker();
   bindNodeContextMenu();
   bindSheetContextMenu();
+  bindLanguageSwitch();
   renderOutline();
   renderNodeControls();
   renderSheets();
@@ -2496,5 +2520,5 @@ async function start() {
 
 start().catch(error => {
   console.error(error);
-  toast('编辑器未能启动，请刷新页面。', true);
+  toast(t('编辑器未能启动，请刷新页面。'), true);
 });

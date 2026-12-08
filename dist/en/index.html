@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link rel="stylesheet" href="../styles.css?v=bilingual-1">
+  <script defer src="../vendor/jszip.js"></script>
+  <script type="module" src="../app.mjs?v=bilingual-1"></script>
+  <!-- BEGIN SEARCH METADATA -->
+  <title>Mind Map Editor · Edit XMind Files Online</title>
+  <meta name="description" content="An open-source online mind map editor for XMind files. Open, edit, and save .xmind workbooks with multiple sheets, themes, timelines, and batch editing.">
+  <link rel="canonical" href="https://jenson-zhang-linghao.github.io/hump-office-mind/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jenson-zhang-linghao.github.io/hump-office-mind/">
+  <link rel="alternate" hreflang="en" href="https://jenson-zhang-linghao.github.io/hump-office-mind/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jenson-zhang-linghao.github.io/hump-office-mind/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mind Map Editor · Edit XMind Files Online">
+  <meta property="og:description" content="An open-source online mind map editor for XMind files. Open, edit, and save .xmind workbooks with multiple sheets, themes, timelines, and batch editing.">
+  <meta property="og:url" content="https://jenson-zhang-linghao.github.io/hump-office-mind/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://raw.githubusercontent.com/jenson-zhang-Linghao/hump-office-mind/main/docs/screenshots/editor-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- END SEARCH METADATA -->
+</head>
+<body>
+  <noscript><p>Enable JavaScript to open, edit and save XMind mind maps.</p></noscript>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-outline" viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></symbol>
+    <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h4m4 0h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/><path d="M7 3v6h10V3M7 21v-7h10v7"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h11a5 5 0 0 1 0 10h-2"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H9a5 5 0 0 0 0 10h2"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><path d="M5 4v12a3 3 0 0 0 3 3h11m-4-4v8m-4-4h8M5 8h10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 12H5V6h2m8 6h4V6h-2M5 12v6h2m12-6v6h-2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 5v14h4m-4-7h4m3-7h7m-7 7h7m-7 7h7"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01m3.3 0h.01m3.3 0h.01m3.3 0h.01M8 14h8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16m-10 0v10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-node" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="3"/><path d="M9 12h6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m13 5 6 6M4 20l4.5-1 11-11a1.5 1.5 0 0 0 0-2L18 4.5a1.5 1.5 0 0 0-2 0l-11 11-1 4.5Z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v8l-6 6H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm8 16v-5a1 1 0 0 1 1-1h5M8 9h8m-8 4h3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 8 3-3a4.2 4.2 0 0 1 6 6l-3 3m-2 2-3 3a4.2 4.2 0 0 1-6-6l3-3m1 5 6-6"/></symbol>
+    <symbol id="i-ribbon" viewBox="0 0 24 24"><path d="M5 6h14m-11 8 4-4 4 4M6 19h12"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h4l2 3h7a2 2 0 0 1 2 2v2M3 18a2 2 0 0 0 2 2h12.5a2 2 0 0 0 1.9-1.4L22 11H7l-4 7Z"/></symbol>
+    <symbol id="i-new-file" viewBox="0 0 24 24"><path d="M6 21h12a2 2 0 0 0 2-2V8l-5-5H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Zm9-18v5h5m-8 3v6m-3-3h6"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="3" width="6" height="5" rx="1.2"/><path d="M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="m8.5 8.5 12 8m-12-1 12-8"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-original" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 5h8l8 8a2 2 0 0 1 0 2.8l-4.2 4.2a2 2 0 0 1-2.8 0l-8-8V5Z"/><circle cx="9" cy="9" r="1.3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8m7 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="m5 17 4-4 3 3 4-5 3 4"/></symbol>
+    <symbol id="i-summary" viewBox="0 0 24 24"><path d="M3 6h5m-5 6h5m-5 6h5m2-12h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0-2 2v2a2 2 0 0 1-2 2h-2m7-6h4"/></symbol>
+    <symbol id="i-association" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><path d="M7 6h8a3 3 0 1 1 0 6H8a3 3 0 1 0 0 6h11m-3-3 3 3-3 3"/></symbol>
+    <symbol id="i-formula" viewBox="0 0 24 24"><path d="M15 4H5l6 8-6 8h10m4-8-4 8m0-8 4 8"/></symbol>
+    <symbol id="i-boundary" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" stroke-dasharray="2 2"/><rect x="7" y="9" width="10" height="6" rx="1"/></symbol>
+    <symbol id="i-sticker" viewBox="0 0 24 24"><path d="M20 13V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6l7-7Zm0 0h-5a2 2 0 0 0-2 2v5M8.5 9h.01m6 0h.01M9 13a3 3 0 0 0 4 0"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="ribbon-tabs" role="tablist" aria-label="Ribbon tabs">
+      <button type="button" role="tab" id="tab-home" aria-controls="ribbon-home" aria-selected="true">Home</button>
+      <button type="button" role="tab" id="tab-insert" aria-controls="ribbon-insert" aria-selected="false" tabindex="-1">Insert</button>
+      <button type="button" role="tab" id="tab-view" aria-controls="ribbon-view" aria-selected="false" tabindex="-1">View</button>
+    </div>
+    <div class="title-actions" role="group" aria-label="Quick access">
+      <button type="button" class="top-command" id="undo-command" aria-label="Undo" title="Undo" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button type="button" class="top-command" id="redo-command" aria-label="Redo" title="Redo" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+      <span class="title-divider"></span>
+      <button type="button" class="top-command" id="new-document" aria-label="New mind map" title="New mind map"><svg aria-hidden="true"><use href="#i-new-file"/></svg></button>
+      <button type="button" class="top-command" id="import" aria-label="Open XMind file" title="Open XMind file"><svg aria-hidden="true"><use href="#i-folder"/></svg></button>
+      <button type="button" class="top-command" id="save" aria-label="Save XMind" title="Save XMind (Ctrl/⌘ + S)"><svg aria-hidden="true"><use href="#i-save"/></svg></button>
+      <button type="button" class="top-command" id="save-as" aria-label="Save XMind as" title="Save XMind as (Ctrl/⌘ + Shift + S)"><svg aria-hidden="true"><use href="#i-download"/></svg></button>
+      <span class="title-divider"></span>
+      <button type="button" class="top-command" id="toggle-ribbon" aria-label="Collapse ribbon" title="Collapse ribbon" aria-controls="ribbon-content" aria-expanded="true"><svg aria-hidden="true"><use href="#i-ribbon"/></svg></button>
+      <input id="document-title" aria-label="Mind map filename" title="Rename mind map" maxlength="100" value="New Product Launch">
+      <input type="file" id="file" accept=".xmind,application/vnd.xmind.workbook,application/x-xmind" hidden>
+    </div>
+  </header>
+
+  <section class="ribbon" aria-label="Mind map tools">
+    <div class="ribbon-content" id="ribbon-content">
+      <section class="ribbon-panel" role="tabpanel" id="ribbon-home" aria-labelledby="tab-home">
+        <div class="ribbon-group" role="group" aria-label="Clipboard">
+          <div class="ribbon-commands">
+            <button type="button" class="ribbon-command large-command" id="paste-topic" disabled><svg><use href="#i-paste"/></svg><span>Paste</span></button>
+            <div class="ribbon-commands stacked">
+              <button type="button" class="ribbon-command" id="cut-topic" disabled><svg><use href="#i-cut"/></svg><span>Cut</span></button>
+              <button type="button" class="ribbon-command" id="copy-topic" disabled><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+            </div>
+          </div>
+        </div>
+        <fieldset class="ribbon-group" id="font-group" aria-label="Text" disabled>
+          <div class="font-tools">
+            <div class="font-inputs">
+              <select id="font-family" aria-label="Topic font"></select>
+              <select id="font-size" aria-label="Font size"></select>
+            </div>
+            <div class="ribbon-commands glyph-commands">
+              <button type="button" class="icon-button" id="bold-topic" title="Bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
+              <button type="button" class="icon-button" id="italic-topic" title="Italic" aria-label="Italic" aria-pressed="false"><i>I</i></button>
+              <span class="bar-divider"></span>
+              <button type="button" class="icon-button" data-font-step="2" title="Increase font size" aria-label="Increase font size">A<sup>+</sup></button>
+              <button type="button" class="icon-button" data-font-step="-2" title="Decrease font size" aria-label="Decrease font size">A<sup>−</sup></button>
+            </div>
+          </div>
+        </fieldset>
+        <div class="ribbon-group" role="group" aria-label="Topic">
+          <div class="ribbon-commands topic-commands stacked">
+            <button type="button" class="ribbon-command" id="add-child" title="Child topic (Tab)"><svg><use href="#i-branch"/></svg><span>Child topic</span></button>
+            <button type="button" class="ribbon-command" id="add-sibling" title="Sibling topic (Enter)" disabled><svg><use href="#i-add"/></svg><span>Sibling topic</span></button>
+            <button type="button" class="ribbon-command" id="edit-topic" title="Edit topic (F2)" disabled><svg><use href="#i-edit"/></svg><span>Edit topic</span></button>
+            <button type="button" class="ribbon-command danger" id="delete-node" disabled><svg><use href="#i-trash"/></svg><span>Delete topic</span></button>
+          </div>
+        </div>
+        <div class="ribbon-group node-menu-group" role="group" aria-label="Node editing">
+          <div class="ribbon-commands stacked">
+            <button type="button" class="ribbon-command node-menu-trigger" id="node-style-trigger" popovertarget="node-style-menu" aria-haspopup="dialog" aria-controls="node-style-menu" aria-expanded="false" disabled><svg aria-hidden="true"><use href="#i-adjust"/></svg><span>Node style</span><svg class="ribbon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <button type="button" class="ribbon-command node-menu-trigger" id="node-content-trigger" popovertarget="node-content-menu" aria-haspopup="dialog" aria-controls="node-content-menu" aria-expanded="false" disabled><svg aria-hidden="true"><use href="#i-note"/></svg><span>Node content</span><svg class="ribbon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          </div>
+          <section id="node-style-menu" class="ribbon-popover node-menu" popover role="dialog" aria-labelledby="node-style-heading">
+            <div class="ribbon-popover-heading">
+              <h2 id="node-style-heading">Node style</h2>
+              <button type="button" class="icon-button ribbon-popover-close" aria-label="Close node style" popovertarget="node-style-menu" popovertargetaction="hide"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="node-menu-body">
+              <fieldset>
+                <div class="node-style-grid">
+                  <section class="node-style-group">
+                    <h3>Text</h3>
+                    <div class="node-style-font">
+                      <select id="node-font-family" data-node-style="fontFamily" aria-label="Node font"></select>
+                      <select id="node-font-size" data-node-style="fontSize" aria-label="Node font size"></select>
+                      <select data-node-style="textAlign" aria-label="Text alignment">
+                        <option value="left">Align left</option><option value="center">Center</option><option value="right">Align right</option>
+                      </select>
+                    </div>
+                    <div class="node-style-text-actions">
+                      <label class="node-text-color">A<input type="color" data-color-style="color" value="#354943" aria-label="Topic text color"></label>
+                      <button type="button" data-style-toggle="fontWeight" aria-label="Bold topic" title="Bold" aria-pressed="false"><b>B</b></button>
+                      <button type="button" data-style-toggle="fontStyle" aria-label="Italicize topic" title="Italic" aria-pressed="false"><i>I</i></button>
+                      <button type="button" data-style-toggle="textDecoration" aria-label="Underline topic" title="Underline" aria-pressed="false"><u>U</u></button>
+                    </div>
+                  </section>
+                  <section class="node-style-group">
+                    <h3>Border</h3>
+                    <div class="node-style-pairs">
+                      <label>Color<input type="color" data-color-style="borderColor" value="#dce8e0" aria-label="Topic border color"></label>
+                      <label>Style<select data-node-style="borderDasharray" aria-label="Border style">
+                        <option value="none">Solid</option><option value="6,4">Dashed</option><option value="2,3">Dotted</option><option value="8,3,2,3">Dash-dot</option>
+                      </select></label>
+                      <label>Width<input type="number" data-node-style="borderWidth" aria-label="Border width" min="0" max="24" step="1"></label>
+                      <label>Corner radius<input type="number" data-node-style="borderRadius" aria-label="Border radius" min="0" max="80" step="1"></label>
+                    </div>
+                  </section>
+                  <section class="node-style-group">
+                    <div class="property-row">
+                      <h3>Background</h3>
+                      <button type="button" class="property-action" id="reset-topic-colors" disabled>Reset colors</button>
+                    </div>
+                    <div class="node-style-pairs">
+                      <label>Color<input type="color" data-color-style="fillColor" value="#ffffff" aria-label="Topic fill color"></label>
+                      <label class="gradient-toggle">Gradient<input type="checkbox" data-node-style="gradient" aria-label="Background gradient"></label>
+                      <label id="gradient-color" hidden>End color<input type="color" data-color-style="gradientColor" value="#dce8e0" aria-label="Gradient end color"></label>
+                    </div>
+                  </section>
+                  <section class="node-style-group">
+                    <h3>Shape</h3>
+                    <select data-node-style="shape" aria-label="Node shape">
+                      <option value="rectangle">Rectangle</option><option value="roundedRectangle">Pill</option><option value="diamond">Diamond</option><option value="parallelogram">Parallelogram</option><option value="octagonalRectangle">Octagon</option><option value="outerTriangularRectangle">Pointed rectangle</option><option value="innerTriangularRectangle">Notched rectangle</option><option value="ellipse">Ellipse</option><option value="circle">Circle</option>
+                    </select>
+                  </section>
+                  <section class="node-style-group">
+                    <h3>Line</h3>
+                    <div class="node-style-pairs">
+                      <label>Color<input type="color" data-color-style="lineColor" value="#8caa9b" aria-label="Branch line color"></label>
+                      <label>Style<select data-node-style="lineDasharray" aria-label="Line style">
+                        <option value="none">Solid</option><option value="6,4">Dashed</option><option value="2,3">Dotted</option><option value="8,3,2,3">Dash-dot</option>
+                      </select></label>
+                      <label>Width<input type="number" data-node-style="lineWidth" aria-label="Line width" min="0" max="24" step="1"></label>
+                      <label>Arrow position<select data-node-style="lineArrow" aria-label="Arrow position">
+                        <option value="none">None</option><option value="start">Start</option><option value="end">End</option><option value="both">Both ends</option>
+                      </select></label>
+                    </div>
+                  </section>
+                  <section class="node-style-group">
+                    <h3>Node padding</h3>
+                    <label class="node-style-range">Horizontal<input type="range" data-node-style="paddingX" aria-label="Horizontal padding" min="0" max="80"><output></output></label>
+                    <label class="node-style-range">Vertical<input type="range" data-node-style="paddingY" aria-label="Vertical padding" min="0" max="60"><output></output></label>
+                  </section>
+                  <section class="node-style-group">
+                    <h3>Image</h3>
+                    <div class="node-style-position" role="group" aria-label="Image position">
+                      <span>Layout</span>
+                      <button type="button" data-style-position="imagePosition" value="top" aria-pressed="false">Top</button>
+                      <button type="button" data-style-position="imagePosition" value="bottom" aria-pressed="false">Bottom</button>
+                      <button type="button" data-style-position="imagePosition" value="left" aria-pressed="false">Left</button>
+                      <button type="button" data-style-position="imagePosition" value="right" aria-pressed="false">Right</button>
+                    </div>
+                  </section>
+                  <section class="node-style-group">
+                    <h3>Tag</h3>
+                    <div class="node-style-position" role="group" aria-label="Tag position">
+                      <span>Layout</span>
+                      <button type="button" data-style-position="tagPosition" value="right" aria-pressed="false">Right</button>
+                      <button type="button" data-style-position="tagPosition" value="bottom" aria-pressed="false">Bottom</button>
+                    </div>
+                  </section>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+          <section id="node-content-menu" class="ribbon-popover node-menu" popover role="dialog" aria-labelledby="node-content-heading">
+            <div class="ribbon-popover-heading">
+              <h2 id="node-content-heading">Node content</h2>
+              <button type="button" class="icon-button ribbon-popover-close" aria-label="Close node content" popovertarget="node-content-menu" popovertargetaction="hide"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="node-menu-body">
+              <fieldset>
+                <div class="node-content-group">
+                  <label for="node-title">Title</label>
+                  <input id="node-title" type="text" autocomplete="off">
+                </div>
+                <div class="node-content-group">
+                  <div class="property-row">
+                    <label for="node-note">Note</label>
+                    <button type="button" class="property-action" id="expand-note" aria-haspopup="dialog" aria-controls="note-dialog"><svg><use href="#i-fit"/></svg>Expand editor</button>
+                  </div>
+                  <textarea id="node-note" rows="4" placeholder="Add a note…"></textarea>
+                  <div class="property-row note-meta">
+                    <span id="node-note-count" class="property-meta">0 characters</span>
+                    <button type="button" class="property-action" id="clear-note" aria-label="Clear note" disabled>Clear</button>
+                  </div>
+                </div>
+                <div class="node-content-group">
+                  <label for="node-tags">Tag</label>
+                  <ul id="tag-chips" class="tag-chips" aria-label="Current topic tags" hidden></ul>
+                  <form class="tag-entry" id="tag-form">
+                    <input id="node-tags" type="text" placeholder="Enter comma-separated tags" autocomplete="off">
+                    <button class="button secondary" type="submit" id="add-tag" disabled>Add</button>
+                  </form>
+                  <div id="tag-reuse" class="tag-reuse" hidden>
+                    <span class="property-meta" id="tag-reuse-label">Reuse a tag</span>
+                    <div id="tag-suggestions" class="tag-chips" role="group" aria-labelledby="tag-reuse-label"></div>
+                  </div>
+                </div>
+                <div class="node-content-group" role="group" aria-labelledby="topic-markers-label">
+                  <div class="property-row">
+                    <span class="property-label" id="topic-markers-label">Markers</span>
+                    <button type="button" class="property-action" id="more-markers" aria-haspopup="dialog" aria-controls="marker-dialog">More markers</button>
+                  </div>
+                  <div id="quick-flags" class="marker-options" role="group" aria-label="Colored flags"></div>
+                  <ul id="selected-markers" class="selected-markers" aria-label="Current topic markers" hidden></ul>
+                </div>
+                <div class="node-content-group">
+                  <div class="property-row">
+                    <span class="property-label">Image</span>
+                    <button type="button" class="property-action" id="pick-node-image">Add image</button>
+                    <button type="button" class="property-action" id="remove-node-image" hidden>Remove</button>
+                  </div>
+                  <input id="node-image-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+                </div>
+                <div class="node-content-group">
+                  <div class="property-row">
+                    <label for="node-link">Link</label>
+                    <a id="open-node-link" class="property-action" target="_blank" rel="noopener noreferrer" hidden><svg><use href="#i-external"/></svg>Open link</a>
+                  </div>
+                  <input id="node-link" type="url" placeholder="https://" autocomplete="off">
+                </div>
+              </fieldset>
+            </div>
+          </section>
+        </div>
+        <div class="ribbon-group diagram-theme-group">
+          <button type="button" class="ribbon-picker-trigger" id="diagram-theme-trigger" aria-haspopup="dialog" aria-controls="diagram-theme-picker" aria-expanded="false" aria-label="Map theme" aria-describedby="current-diagram-theme" popovertarget="diagram-theme-picker">
+            <span class="ribbon-picker-chip" aria-hidden="true"><svg><use href="#i-map"/></svg></span>
+            <span class="ribbon-picker-label"><span>Map theme</span><span class="ribbon-picker-current" id="current-diagram-theme">Classic Green</span></span>
+            <svg class="ribbon-picker-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+          <section id="diagram-theme-picker" class="ribbon-popover" popover role="dialog" aria-labelledby="diagram-theme-heading">
+            <div class="ribbon-popover-heading">
+              <h2 id="diagram-theme-heading">Map theme</h2>
+              <button type="button" id="default-diagram-theme" class="property-action" aria-pressed="false">Default theme</button>
+              <button type="button" id="close-diagram-themes" class="icon-button ribbon-popover-close" aria-label="Close map themes" popovertarget="diagram-theme-picker" popovertargetaction="hide"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div id="diagram-theme-tabs" role="tablist" aria-label="Theme categories"></div>
+            <div id="diagram-theme-panels"></div>
+          </section>
+          <template id="diagram-theme-thumbnail">
+            <span class="diagram-theme-preview" aria-hidden="true">
+              <span class="theme-preview-root">Root</span>
+              <span class="theme-preview-branch">Branch</span>
+              <span class="theme-preview-leaves"><span>Topic</span><span>Topic</span></span>
+            </span>
+          </template>
+        </div>
+        <div class="ribbon-group node-theme-group">
+          <button type="button" class="ribbon-picker-trigger" id="node-theme-trigger" aria-haspopup="dialog" aria-controls="node-theme-menu" aria-expanded="false" aria-label="Node theme" aria-describedby="current-node-theme" popovertarget="node-theme-menu" disabled>
+            <span class="ribbon-picker-chip" aria-hidden="true"><svg><use href="#i-node"/></svg></span>
+            <span class="ribbon-picker-label"><span>Node theme</span><span class="ribbon-picker-current" id="current-node-theme">Default</span></span>
+            <svg class="ribbon-picker-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+          <section id="node-theme-menu" class="ribbon-popover node-menu" popover role="dialog" aria-labelledby="node-theme-heading">
+            <div class="ribbon-popover-heading">
+              <h2 id="node-theme-heading">Node theme</h2>
+              <button type="button" class="icon-button ribbon-popover-close" aria-label="Close node themes" popovertarget="node-theme-menu" popovertargetaction="hide"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="palette" id="palette"></div>
+          </section>
+        </div>
+        <div class="ribbon-group layout-ribbon-group" role="group" aria-label="Map layout">
+          <button type="button" class="ribbon-picker-trigger" id="layout-trigger" aria-haspopup="dialog" aria-controls="layout-menu" aria-expanded="false" aria-label="Structure" aria-describedby="current-layout" popovertarget="layout-menu">
+            <span class="ribbon-picker-chip" aria-hidden="true"><svg><use href="#i-map"/></svg></span>
+            <span class="ribbon-picker-label"><span>Structure</span><span class="ribbon-picker-current" id="current-layout">Two-sided mind map</span></span>
+            <svg class="ribbon-picker-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+          <section id="layout-menu" class="ribbon-popover node-menu" popover role="dialog" aria-labelledby="layout-heading">
+            <div class="ribbon-popover-heading">
+              <h2 id="layout-heading">Structure</h2>
+              <button type="button" class="icon-button ribbon-popover-close" aria-label="Close layouts" popovertarget="layout-menu" popovertargetaction="hide"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="layout-options" id="layout-options"></div>
+          </section>
+        </div>
+        <div class="ribbon-group" role="group" aria-label="Editing">
+          <div class="ribbon-commands stacked">
+            <button type="button" class="ribbon-command" id="open-topic-search"><svg><use href="#i-search"/></svg><span>Find topics</span></button>
+            <button type="button" class="ribbon-command" id="toggle-outline" aria-label="Toggle outline" aria-controls="outline-panel" aria-expanded="true"><svg><use href="#i-outline"/></svg><span>Outline</span></button>
+          </div>
+        </div>
+      </section>
+      <section class="ribbon-panel" role="tabpanel" id="ribbon-insert" aria-labelledby="tab-insert" hidden>
+        <div class="ribbon-group" role="group" aria-label="Topic content">
+          <div class="ribbon-commands">
+            <button type="button" class="ribbon-command" id="edit-note" aria-haspopup="dialog" aria-controls="quick-note-menu" aria-expanded="false" popovertarget="quick-note-menu" disabled><svg aria-hidden="true"><use href="#i-note"/></svg><span>Note</span></button>
+            <button type="button" class="ribbon-command" id="edit-tag" aria-haspopup="dialog" aria-controls="quick-tag-menu" aria-expanded="false" popovertarget="quick-tag-menu" disabled><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Tag</span></button>
+            <button type="button" class="ribbon-command" id="insert-node-image" aria-label="Insert image" title="Insert or replace image" disabled><svg aria-hidden="true"><use href="#i-image"/></svg><span>Image</span></button>
+            <button type="button" class="ribbon-command" id="insert-node-icons" aria-haspopup="dialog" aria-controls="node-icon-menu" aria-expanded="false" popovertarget="node-icon-menu" disabled><svg aria-hidden="true"><use href="#i-sticker"/></svg><span>Icons &amp; stickers</span></button>
+            <button type="button" class="ribbon-command" id="edit-link" aria-haspopup="dialog" aria-controls="quick-link-menu" aria-expanded="false" popovertarget="quick-link-menu" disabled><svg aria-hidden="true"><use href="#i-link"/></svg><span>Link</span></button>
+            <button type="button" class="ribbon-command" id="insert-summary" aria-haspopup="dialog" aria-controls="quick-summary-menu" aria-expanded="false" popovertarget="quick-summary-menu" title="Summarize a branch" disabled><svg aria-hidden="true"><use href="#i-summary"/></svg><span>Summary</span></button>
+          </div>
+        </div>
+        <div class="ribbon-group" role="group" aria-label="Map annotations">
+          <div class="ribbon-commands">
+            <button type="button" class="ribbon-command" id="insert-association" aria-pressed="false" title="Connect two topics" disabled><svg aria-hidden="true"><use href="#i-association"/></svg><span>Relationship</span></button>
+            <button type="button" class="ribbon-command" id="insert-formula" aria-haspopup="dialog" aria-controls="formula-menu" aria-expanded="false" popovertarget="formula-menu" disabled><svg aria-hidden="true"><use href="#i-formula"/></svg><span>Formula</span></button>
+            <button type="button" class="ribbon-command" id="insert-boundary" aria-pressed="false" title="Add or remove a branch boundary" disabled><svg aria-hidden="true"><use href="#i-boundary"/></svg><span>Boundary</span></button>
+          </div>
+        </div>
+        <div class="ribbon-group" role="group" aria-label="Sheet">
+          <div class="ribbon-commands">
+            <button type="button" class="ribbon-command" id="ribbon-add-sheet"><svg><use href="#i-grid"/></svg><span>New sheet</span></button>
+          </div>
+        </div>
+      </section>
+      <section class="ribbon-panel" role="tabpanel" id="ribbon-view" aria-labelledby="tab-view" hidden>
+        <div class="ribbon-group" role="group" aria-label="Zoom">
+          <div class="ribbon-commands">
+            <button type="button" class="ribbon-command" data-command="zoom-out"><svg><use href="#i-minus"/></svg><span>Zoom out</span></button>
+            <button type="button" class="ribbon-command" data-command="zoom-in"><svg><use href="#i-add"/></svg><span>Zoom in</span></button>
+            <button type="button" class="ribbon-command" id="reset-zoom"><svg><use href="#i-original"/></svg><span>Actual size</span></button>
+            <button type="button" class="ribbon-command" data-command="fit"><svg><use href="#i-fit"/></svg><span>Fit to canvas</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <aside class="sidebar outline-panel" id="outline-panel" aria-label="Mind map outline">
+      <div class="panel-heading"><svg><use href="#i-outline"/></svg><h2>Outline</h2><span id="total-nodes" class="node-count"></span></div>
+      <div class="panel-inner">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search topics" aria-label="Search topics"></label>
+        <nav id="outline" aria-label="Topic list"></nav>
+      </div>
+    </aside>
+
+    <section class="editor" aria-label="Mind map workspace">
+      <div class="stage">
+        <div id="map-canvas" tabindex="-1" aria-label="Mind map canvas"></div>
+        <div class="drop-overlay" hidden><svg><use href="#i-upload"/></svg>Drop to open the XMind file</div>
+        <div id="toast" class="toast" role="status" hidden></div>
+      </div>
+      <div class="editor-footer">
+        <div class="sheet-list" id="sheets" aria-label="Sheet list"></div>
+        <button type="button" class="icon-button sheet-actions" id="sheet-actions" aria-label="Current sheet actions" title="Current sheet actions" aria-haspopup="menu" aria-controls="sheet-context-menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+        <a id="language-switch" class="language-switch" href="../" hreflang="zh-CN" lang="zh-CN" title="切换到中文">中文</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="sheet-context-menu" class="ribbon-popover context-menu" popover role="menu" aria-label="Sheet actions">
+    <div class="context-menu-heading"><span id="sheet-context-title"></span></div>
+    <button type="button" id="rename-sheet" role="menuitem" tabindex="-1" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-edit"/></svg><span>Rename sheet</span></button>
+    <button type="button" id="add-sheet-after" role="menuitem" tabindex="-1"><svg aria-hidden="true"><use href="#i-add"/></svg><span>Add sheet to the right</span></button>
+    <div role="separator"></div>
+    <button type="button" id="delete-sheet" class="danger" role="menuitem" tabindex="-1" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Delete sheet</span></button>
+  </div>
+  <div id="node-context-menu" class="ribbon-popover context-menu" popover role="menu" aria-labelledby="node-context-heading">
+    <div class="context-menu-heading">
+      <span id="node-context-heading">Insert</span>
+      <span id="node-context-scope" hidden></span>
+    </div>
+  </div>
+  <section id="quick-tag-menu" class="ribbon-popover" popover role="dialog" aria-label="Add tag">
+    <form class="tag-entry quick-insert-form" id="quick-tag-form">
+      <input id="quick-tag-input" name="value" type="text" aria-label="Tag" placeholder="Enter a tag" autocomplete="off" required autofocus>
+      <button class="button secondary" type="submit">Add</button>
+    </form>
+  </section>
+  <section id="quick-note-menu" class="ribbon-popover" popover role="dialog" aria-label="Edit note">
+    <form class="quick-insert-form quick-note-form">
+      <textarea name="value" aria-label="Note" placeholder="Enter a note" rows="4" autofocus></textarea>
+      <button class="button secondary" type="submit" title="Save note (Ctrl/⌘ + Enter)">Save</button>
+    </form>
+  </section>
+  <section id="quick-link-menu" class="ribbon-popover" popover role="dialog" aria-label="Edit link">
+    <form class="tag-entry quick-insert-form">
+      <input name="value" type="url" aria-label="Link" placeholder="https://" autocomplete="off" autofocus>
+      <button class="button secondary" type="submit">Save</button>
+    </form>
+  </section>
+  <section id="quick-summary-menu" class="ribbon-popover" popover role="dialog" aria-label="Add summary">
+    <form class="tag-entry quick-insert-form">
+      <input name="value" type="text" aria-label="Summary" placeholder="Enter a summary" autocomplete="off" required autofocus>
+      <button class="button secondary" type="submit">Add</button>
+    </form>
+  </section>
+  <section id="node-icon-menu" class="ribbon-popover node-menu" popover role="dialog" aria-labelledby="node-icon-heading">
+    <div class="ribbon-popover-heading">
+      <h2 id="node-icon-heading">Icons &amp; stickers</h2>
+      <button type="button" class="icon-button ribbon-popover-close" aria-label="Close icons" popovertarget="node-icon-menu" popovertargetaction="hide"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="node-icon-groups" id="node-icon-groups"></div>
+  </section>
+  <section id="formula-menu" class="ribbon-popover node-menu" popover role="dialog" aria-labelledby="formula-heading">
+    <div class="ribbon-popover-heading">
+      <h2 id="formula-heading">Formula</h2>
+      <button type="button" class="icon-button ribbon-popover-close" aria-label="Close formulas" popovertarget="formula-menu" popovertargetaction="hide"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="formula-menu-body">
+      <form id="formula-form">
+        <textarea id="formula-input" aria-label="LaTeX formula" placeholder="Enter a LaTeX formula" maxlength="1000" rows="3" autofocus></textarea>
+        <p id="formula-error" role="status" hidden></p>
+        <div id="formula-preview" aria-label="Formula preview" hidden></div>
+        <button type="submit" id="formula-submit" class="button secondary">Done</button>
+      </form>
+      <h3>Common formulas</h3>
+      <div id="formula-examples"></div>
+    </div>
+  </section>
+
+  <footer class="status-bar" aria-label="Editor status bar">
+    <div class="status-summary">
+      <span id="status-sheet-count"></span>
+      <span id="status-topic-count"></span>
+      <span id="save-status" class="save-status" role="status"><svg><use href="#i-check"/></svg><span>Unsaved</span></span>
+      <button type="button" class="icon-button" id="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg><use href="#i-keyboard"/></svg></button>
+    </div>
+    <div class="status-zoom" role="group" aria-label="Map zoom">
+      <button type="button" class="icon-button" id="fit" aria-label="Fit to canvas" title="Fit to canvas"><svg><use href="#i-fit"/></svg></button>
+      <span class="bar-divider"></span>
+      <button type="button" class="icon-button" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+      <input id="zoom-slider" type="range" min="0" max="1000" value="500" aria-valuetext="100%" aria-label="Zoom level" title="Drag to zoom. Arrow keys adjust by 1%.">
+      <button type="button" class="icon-button" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-add"/></svg></button>
+      <select id="status-zoom-value" aria-label="Zoom percentage" title="Choose zoom percentage">
+        <option id="custom-zoom-value" value="current" hidden>100%</option>
+        <option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100" selected>100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option><option value="300">300%</option>
+      </select>
+    </div>
+  </footer>
+
+  <dialog id="marker-dialog" class="marker-dialog" aria-labelledby="marker-dialog-title">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="marker-dialog-title">Topic markers</h2>
+        <button type="submit" class="icon-button" aria-label="Done"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="marker-picker">
+        <label for="marker-category">Category</label>
+        <select id="marker-category"></select>
+        <div id="marker-options" class="marker-options" role="group" aria-label="Available markers"></div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="note-dialog" class="note-dialog" aria-labelledby="note-dialog-title" aria-describedby="note-dialog-topic">
+    <form id="note-form" method="dialog">
+      <div class="dialog-head">
+        <div><h2 id="note-dialog-title">Edit note</h2><p id="note-dialog-topic"></p></div>
+        <button type="submit" name="action" value="cancel" class="icon-button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <textarea id="note-dialog-text" aria-label="Note contents" placeholder="Add a note…" autofocus></textarea>
+      <div class="note-dialog-footer">
+        <span id="note-dialog-count" class="property-meta">0 characters</span>
+        <div class="dialog-actions">
+          <button type="submit" name="action" value="cancel" class="button secondary">Cancel</button>
+          <button type="submit" name="action" value="apply" class="button primary" id="apply-note">Apply note</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2 id="confirm-title">Replace the current mind map?</h2>
+      <p>This will replace the current mind map. Save it as an XMind file if you want to keep it.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="button secondary">Cancel</button>
+        <button value="confirm" class="button primary">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="rename-sheet-dialog" aria-labelledby="rename-sheet-title">
+    <form id="rename-sheet-form">
+      <h2 id="rename-sheet-title">Rename sheet</h2>
+      <label class="dialog-field">
+        <span>Sheet name</span>
+        <input id="sheet-name" type="text" maxlength="120" required autofocus>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" id="cancel-sheet-rename">Cancel</button>
+        <button type="submit" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-sheet-dialog" aria-labelledby="delete-sheet-title" aria-describedby="delete-sheet-detail">
+    <form method="dialog">
+      <h2 id="delete-sheet-title">Delete this sheet?</h2>
+      <p id="delete-sheet-detail"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="button secondary" autofocus>Cancel</button>
+        <button value="delete" class="button danger">Delete sheet</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="font-size-dialog" aria-labelledby="font-size-heading">
+    <form id="font-size-form">
+      <h2 id="font-size-heading">Custom font size</h2>
+      <label class="dialog-field">
+        <span>Font size (8–144)</span>
+        <input id="custom-font-size" type="number" min="8" max="144" step="any" required autofocus>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" id="cancel-font-size">Cancel</button>
+        <button type="submit" class="button primary">Apply</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="help-dialog">
+    <form method="dialog">
+      <div class="dialog-head"><h2>Keyboard shortcuts</h2><button value="close" class="icon-button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <dl class="shortcut-list">
+        <div><dt>Pan the map</dt><dd>Drag the background or root topic</dd></div>
+        <div><dt>Box select topics</dt><dd><kbd>Ctrl / ⌘</kbd> + drag the background</dd></div>
+        <div><dt>Select individual topics</dt><dd><kbd>Ctrl / ⌘</kbd> + click</dd></div>
+        <div><dt>Insert menu</dt><dd>Right-click a topic or <kbd>Shift</kbd> + <kbd>F10</kbd></dd></div>
+        <div><dt>Edit topic</dt><dd>Double-click or <kbd>F2</kbd></dd></div>
+        <div><dt>Add child topic</dt><dd><kbd>Tab</kbd></dd></div>
+        <div><dt>Add sibling topic</dt><dd><kbd>Enter</kbd></dd></div>
+        <div><dt>Delete topic</dt><dd><kbd>Delete</kbd></dd></div>
+        <div><dt>Undo</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>Z</kbd></dd></div>
+        <div><dt>Redo</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>⇧</kbd> + <kbd>Z</kbd></dd></div>
+        <div><dt>Save XMind</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>S</kbd></dd></div>
+        <div><dt>Save as</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>⇧</kbd> + <kbd>S</kbd></dd></div>
+      </dl>
+    </form>
+  </dialog>
+</body>
+</html>

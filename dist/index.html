@@ -3,13 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="可直接打开、编辑和保存 XMind 文件的本地脑图编辑器。">
-  <title>脑图编辑器</title>
-  <link rel="stylesheet" href="./styles.css?v=theme-defaults-1">
+  <!-- BEGIN SEARCH METADATA -->
+  <title>脑图编辑器 · 在线编辑 XMind 文件</title>
+  <meta name="description" content="开源在线脑图编辑器。支持打开、编辑和保存 XMind 文件，提供多画布、主题样式、时间轴和批量节点编辑。">
+  <link rel="canonical" href="https://jenson-zhang-linghao.github.io/hump-office-mind/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jenson-zhang-linghao.github.io/hump-office-mind/">
+  <link rel="alternate" hreflang="en" href="https://jenson-zhang-linghao.github.io/hump-office-mind/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jenson-zhang-linghao.github.io/hump-office-mind/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="脑图编辑器 · 在线编辑 XMind 文件">
+  <meta property="og:description" content="开源在线脑图编辑器。支持打开、编辑和保存 XMind 文件，提供多画布、主题样式、时间轴和批量节点编辑。">
+  <meta property="og:url" content="https://jenson-zhang-linghao.github.io/hump-office-mind/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://raw.githubusercontent.com/jenson-zhang-Linghao/hump-office-mind/main/docs/screenshots/editor.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- END SEARCH METADATA -->
+  <link rel="stylesheet" href="./styles.css?v=bilingual-1">
   <script defer src="./vendor/jszip.js"></script>
-  <script type="module" src="./app.mjs?v=online-demo-1"></script>
+  <script type="module" src="./app.mjs?v=bilingual-1"></script>
 </head>
 <body>
+  <noscript><p>请启用 JavaScript 以打开、编辑和保存 XMind 脑图。</p></noscript>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-outline" viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></symbol>
     <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h4m4 0h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
@@ -380,6 +395,7 @@
       <div class="editor-footer">
         <div class="sheet-list" id="sheets" aria-label="画布列表"></div>
         <button type="button" class="icon-button sheet-actions" id="sheet-actions" aria-label="当前画布操作" title="当前画布操作" aria-haspopup="menu" aria-controls="sheet-context-menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+        <a id="language-switch" class="language-switch" href="./en/" hreflang="en" lang="en" title="Switch to English">English</a>
       </div>
     </section>
   </main>

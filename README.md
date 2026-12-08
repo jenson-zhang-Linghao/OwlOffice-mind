@@ -1,8 +1,10 @@
-# 脑图编辑器
+# 脑图编辑器 · Mind Map Editor
 
-在浏览器里新建、整理和编辑脑图，直接打开和保存 `.xmind` 文件。可以用它梳理项目计划、会议要点或知识结构。
+[简体中文](README.md) · [English](README.en.md)
 
-**[体验在线 Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/?demo=1)** · [打开在线编辑器](https://jenson-zhang-linghao.github.io/hump-office-mind/)
+开源在线脑图编辑器。在浏览器里新建、整理和编辑思维导图，直接打开和保存 XMind（`.xmind`）文件。可以用它梳理项目计划、会议要点或知识结构。
+
+**[中文 Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/?demo=1)** · [中文编辑器](https://jenson-zhang-linghao.github.io/hump-office-mind/) · **[English Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/en/?demo=1)** · [English Editor](https://jenson-zhang-linghao.github.io/hump-office-mind/en/)
 
 Demo 会载入「新产品发布」示例。演示改动保留在当前页面，刷新可恢复示例，试做的脑图可以保存为 `.xmind`。
 
@@ -12,6 +14,7 @@ Demo 会载入「新产品发布」示例。演示改动保留在当前页面，
 
 | 功能 | 可以做什么 |
 | --- | --- |
+| 中英文界面 | 点击底部画布页签右侧的语言链接。在正式编辑器中切换后可以继续编辑同一份草稿，已有节点内容保留原文。 |
 | 编辑与组织主题 | 新增子主题和同级主题，拖动调整层级，复制、粘贴、折叠分支，并通过左侧大纲搜索和定位主题。 |
 | 多选与批量插入 | 按住 `Ctrl` 或 `⌘` 逐个点击，或从空白处拖动框选。右击任一选中节点即可打开插入菜单，对所选节点批量添加内容。 |
 | 补充内容与关系 | 插入备注、标签、网页链接、图片、图标和贴纸。使用 LaTeX 公式、关联线、概要和外框表达节点之间的关系。 |
@@ -66,7 +69,7 @@ flowchart LR
 
 ## 本地运行与开发
 
-用 Python 启动仓库中的静态站点，然后打开本地地址。[打开本地编辑器](http://127.0.0.1:49382/)
+用 Python 启动仓库中的静态站点，然后打开本地地址。[简体中文](http://127.0.0.1:49382/) · [English](http://127.0.0.1:49382/en/)
 
 ```sh
 git clone https://github.com/jenson-zhang-Linghao/hump-office-mind.git
@@ -74,11 +77,11 @@ cd hump-office-mind
 python3 -m http.server 49382 --bind 127.0.0.1 --directory dist
 ```
 
-修改引擎源码后，运行以下命令重新构建 `dist/engine/mind-map.mjs`。
+修改引擎、中文页面或翻译后，运行以下命令重新构建引擎、生成英文页面并更新站点地图。
 
 ```sh
 npm ci
-npm run build:engine
+npm run build
 ```
 
 | 代码位置 | 用途 |
@@ -86,8 +89,10 @@ npm run build:engine
 | [`dist/app.mjs`](dist/app.mjs) | 工作区状态、工具栏、右键菜单和文件操作。 |
 | [`dist/xmind.mjs`](dist/xmind.mjs) | XMind 导入、数据映射和压缩包生成。 |
 | [`dist/storage.mjs`](dist/storage.mjs) | IndexedDB 草稿存取。 |
+| [`dist/index.html`](dist/index.html) 与 [`dist/i18n.mjs`](dist/i18n.mjs) | 中文页面模板和英文翻译。 |
+| [`scripts/build-locales.mjs`](scripts/build-locales.mjs) | 生成英文页面、各语言页面的搜索元数据和站点地图。 |
 | [`engine/browser.mjs`](engine/browser.mjs) | 引擎入口，注册拖拽、框选、触控和关联线等插件。 |
-| [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) | 推送到 `main` 后构建引擎并将 `dist/` 部署到 GitHub Pages。 |
+| [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) | 推送到 `main` 后运行构建并将 `dist/` 部署到 GitHub Pages。 |
 
 ## 开源许可
 

@@ -1,3 +1,4 @@
+import { translate as t } from './i18n.mjs?v=bilingual-1';
 const storeName = 'workspace';
 
 function openDatabase() {
@@ -6,7 +7,7 @@ function openDatabase() {
     request.onupgradeneeded = () => request.result.createObjectStore(storeName);
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('数据库正在其他页面中使用。'));
+    request.onblocked = () => reject(new Error(t('数据库正在其他页面中使用。')));
   });
 }
 

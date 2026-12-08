@@ -208,6 +208,11 @@ h2, h3 { margin: 0; }
 .sheet:hover { background: var(--green-pale); }
 .sheet-actions { align-self: center; margin-right: 4px; }
 .sheet-actions[aria-expanded="true"] { background: var(--green-pale); color: var(--green-dark); }
+.language-switch { display: grid; place-items: center; align-self: center; padding: 0 8px; min-height: 28px; border-radius: 5px; color: var(--green-dark); font-size: .86rem; text-decoration: none; }
+.language-switch:hover { background: var(--green-pale); }
+.language-switch:focus-visible { outline: 2px solid #388768; outline-offset: 1px; }
+:lang(en) .context-menu { --popover-width: 210px; }
+:lang(en) .context-menu [role="menuitem"] { white-space: normal; }
 
 .status-bar { height: 32px; flex: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 10px; border-top: 1px solid #cdd6dc; background: var(--chrome); color: #3f4d54; font-size: .9rem; }
 .status-summary, .status-zoom { display: flex; min-width: 0; align-items: center; white-space: nowrap; }
@@ -384,6 +389,7 @@ kbd { border: 1px solid var(--stroke); background: #f5f8f6; padding: 2px 4px; bo
 }
 @media (max-width: 370px) {
   #status-topic-count { display: none; }
+  :lang(en) .ribbon-tabs [role="tab"] { font-size: .86rem; }
 }
 @media (max-width: 350px) {
   .ribbon-tabs [role="tab"] { min-width: 32px; padding-inline: 1px; }
