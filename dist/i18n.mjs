@@ -332,7 +332,7 @@ const english = {
   "Aa 主题": "Aa Topic",
   "新主题": "New Topic",
   "关联": "Relationship",
-  "脑图编辑器 · 在线演示": "Mind Map Editor · Online Demo",
+  "OwlOffice Mind · 在线演示": "OwlOffice Mind · Online Demo",
   "编辑器未能启动，请刷新页面。": "The editor could not start. Reload the page.",
   "数据库正在其他页面中使用。": "The database is open in another tab.",
   "文件超过 25 MB，无法打开。": "The file is larger than 25 MB and cannot be opened.",

@@ -2,15 +2,15 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { translate } from '../dist/i18n.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
-const baseUrl = 'https://jenson-zhang-linghao.github.io/hump-office-mind/';
-const screenshots = 'https://raw.githubusercontent.com/jenson-zhang-Linghao/hump-office-mind/main/docs/screenshots/';
+const baseUrl = 'https://jenson-zhang-linghao.github.io/OwlOffice-mind/';
+const screenshots = 'https://raw.githubusercontent.com/jenson-zhang-Linghao/OwlOffice-mind/main/docs/screenshots/';
 const pages = [
   {
     locale: 'zh-CN',
     ogLocale: 'zh_CN',
     path: '',
     description: '开源在线脑图编辑器。支持打开、编辑和保存 XMind 文件，提供多画布、主题样式、时间轴和批量节点编辑。',
-    title: '脑图编辑器 · 在线编辑 XMind 文件',
+    title: 'OwlOffice Mind · 脑图编辑器 · 在线编辑 XMind 文件',
     image: 'editor.png'
   },
   {
@@ -18,7 +18,7 @@ const pages = [
     ogLocale: 'en_US',
     path: 'en/',
     description: 'An open-source online mind map editor for XMind files. Open, edit, and save .xmind workbooks with multiple sheets, themes, timelines, and batch editing.',
-    title: 'Mind Map Editor · Edit XMind Files Online',
+    title: 'OwlOffice Mind · Mind Map Editor · Edit XMind Files Online',
     image: 'editor-en.png'
   }
 ];
@@ -38,6 +38,7 @@ function searchMetadata(page) {
       `  <link rel="alternate" hreflang="${locale}" href="${baseUrl + path}">`
     ),
     '  <meta property="og:type" content="website">',
+    '  <meta property="og:site_name" content="OwlOffice Mind">',
     `  <meta property="og:title" content="${escapeHtml(page.title)}">`,
     `  <meta property="og:description" content="${escapeHtml(page.description)}">`,
     `  <meta property="og:url" content="${url}">`,

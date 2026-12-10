@@ -2482,7 +2482,7 @@ async function start() {
     toast(t('浏览器草稿不可用，请保存 XMind 文件。'), true);
   }
   workspace ??= exampleDocument();
-  if (demoMode) document.title = t('脑图编辑器 · 在线演示');
+  if (demoMode) document.title = t('OwlOffice Mind · 在线演示');
   $('document-title').value = workspace.title;
   bindOutlineVisibility();
   bindRibbon();

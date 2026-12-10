@@ -1,25 +1,25 @@
 {
-  "name": "@hump-office/mind",
+  "name": "@owloffice/mind",
   "version": "0.1.0",
   "description": "Bilingual mind map editor for opening, editing, and saving XMind files in your browser.",
   "license": "MIT",
-  "homepage": "https://jenson-zhang-linghao.github.io/hump-office-mind/",
+  "homepage": "https://jenson-zhang-linghao.github.io/OwlOffice-mind/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jenson-zhang-Linghao/hump-office-mind.git"
+    "url": "git+https://github.com/jenson-zhang-Linghao/OwlOffice-mind.git"
   },
   "bugs": {
-    "url": "https://github.com/jenson-zhang-Linghao/hump-office-mind/issues"
+    "url": "https://github.com/jenson-zhang-Linghao/OwlOffice-mind/issues"
   },
   "keywords": ["mind-map", "mind-mapping", "xmind", "editor", "diagram", "cli"],
   "engines": {
     "node": ">=22"
   },
   "bin": {
-    "hump-office-mind": "bin/hump-office-mind.mjs"
+    "owloffice-mind": "bin/owloffice-mind.mjs"
   },
   "files": [
-    "bin/hump-office-mind.mjs",
+    "bin/owloffice-mind.mjs",
     "dist/",
     "docs/screenshots/",
     "engine/LICENSE",
@@ -30,7 +30,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "start": "node bin/hump-office-mind.mjs",
+    "start": "node bin/owloffice-mind.mjs",
     "build": "npm run build:engine && npm run build:locales",
     "build:engine": "node scripts/build-engine.mjs",
     "build:locales": "node scripts/build-locales.mjs",

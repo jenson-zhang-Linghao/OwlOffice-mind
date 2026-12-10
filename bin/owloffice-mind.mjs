@@ -76,7 +76,7 @@ async function main() {
   });
 
   if (values.help) {
-    console.log(`Usage: hump-office-mind [--port <number>]
+    console.log(`Usage: owloffice-mind [--port <number>]
 
 Start the editor on ${host}. Open / for Chinese or /en/ for English.
 
@@ -103,7 +103,7 @@ Start the editor on ${host}. Open / for Chinese or /en/ for English.
   });
   server.listen(port, host, () => {
     const address = `http://${host}:${server.address().port}/`;
-    console.log(`Mind Map Editor\n简体中文  ${address}\nEnglish   ${address}en/`);
+    console.log(`OwlOffice Mind\n简体中文  ${address}\nEnglish   ${address}en/`);
   });
 }
 

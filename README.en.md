@@ -1,10 +1,10 @@
-# Mind Map Editor
+# OwlOffice Mind
 
 [简体中文](README.md) · [English](README.en.md)
 
 An open-source online mind map editor for XMind (`.xmind`) files. Create a mind map or open an existing one, edit it in your browser, and save it as an XMind workbook. Use it to plan a launch, organize meeting notes, or break down a project.
 
-**[Try the English Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/en/?demo=1)** · [Open the English Editor](https://jenson-zhang-linghao.github.io/hump-office-mind/en/) · [中文 Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/?demo=1) · [中文编辑器](https://jenson-zhang-linghao.github.io/hump-office-mind/)
+**[Try the English Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/?demo=1)** · [Open the English Editor](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/) · [中文 Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/?demo=1) · [中文编辑器](https://jenson-zhang-linghao.github.io/OwlOffice-mind/)
 
 The demo opens a sample product launch map. Refresh to restore the sample, or save your edits as an `.xmind` file.
 
@@ -41,7 +41,7 @@ GitHub Pages serves the static application. The browser parses, edits, and packa
 
 ## Quick start
 
-1. Start with the [English Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/en/?demo=1) or open your own file in the [English Editor](https://jenson-zhang-linghao.github.io/hump-office-mind/en/).
+1. Start with the [English Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/?demo=1) or open your own file in the [English Editor](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/).
 2. Double-click a topic to edit its text. Press `Tab` to add a child topic or `Enter` to add a sibling. Hold `Ctrl` or `⌘` while dragging the background to select multiple topics.
 3. Use **Save XMind** or `Ctrl/⌘ + S` to save. Use **Save XMind as** or `Ctrl/⌘ + Shift + S` to create a copy.
 
@@ -49,21 +49,21 @@ GitHub Pages serves the static application. The browser parses, edits, and packa
 
 ### Run with npm
 
-With Node.js 22 or later, run the following command to start the editor on your machine.
+With Node.js 22 or later, launch the editor from the repository directory.
 
 ```sh
-npx @hump-office/mind
+npm start
 ```
 
-Open the [English editor](http://127.0.0.1:49382/en/) or the [Chinese editor](http://127.0.0.1:49382/). Use `npx @hump-office/mind --port 8080` to select a different port.
+Open the [English editor](http://127.0.0.1:49382/en/) or the [Chinese editor](http://127.0.0.1:49382/). Use `npm start -- --port 8080` to select a different port.
 
 ### Run from source
 
 Clone the repository and serve `dist/` over HTTP.
 
 ```sh
-git clone https://github.com/jenson-zhang-Linghao/hump-office-mind.git
-cd hump-office-mind
+git clone https://github.com/jenson-zhang-Linghao/OwlOffice-mind.git
+cd OwlOffice-mind
 python3 -m http.server 49382 --bind 127.0.0.1 --directory dist
 ```
 

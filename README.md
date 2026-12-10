@@ -1,10 +1,10 @@
-# 脑图编辑器 · Mind Map Editor
+# OwlOffice Mind
 
 [简体中文](README.md) · [English](README.en.md)
 
 开源在线脑图编辑器。在浏览器里新建、整理和编辑思维导图，直接打开和保存 XMind（`.xmind`）文件。可以用它梳理项目计划、会议要点或知识结构。
 
-**[中文 Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/?demo=1)** · [中文编辑器](https://jenson-zhang-linghao.github.io/hump-office-mind/) · **[English Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/en/?demo=1)** · [English Editor](https://jenson-zhang-linghao.github.io/hump-office-mind/en/)
+**[中文 Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/?demo=1)** · [中文编辑器](https://jenson-zhang-linghao.github.io/OwlOffice-mind/) · **[English Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/?demo=1)** · [English Editor](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/)
 
 Demo 会载入「新产品发布」示例。演示改动保留在当前页面，刷新可恢复示例，试做的脑图可以保存为 `.xmind`。
 
@@ -63,7 +63,7 @@ flowchart LR
 
 ## 快速上手
 
-1. 打开[在线 Demo](https://jenson-zhang-linghao.github.io/hump-office-mind/?demo=1) 试用示例，或前往[在线编辑器](https://jenson-zhang-linghao.github.io/hump-office-mind/)新建、打开自己的脑图。
+1. 打开[在线 Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/?demo=1) 试用示例，或前往[在线编辑器](https://jenson-zhang-linghao.github.io/OwlOffice-mind/)新建、打开自己的脑图。
 2. 双击主题编辑文本，按 `Tab` 新增子主题，按 `Enter` 新增同级主题。拖动空白处平移画布，按住 `Ctrl` 或 `⌘` 再拖动可框选节点。
 3. 点击顶部的「保存」或按 `Ctrl/⌘ + S` 保存。要生成副本时，使用「另存为」或 `Ctrl/⌘ + Shift + S`。
 
@@ -71,21 +71,21 @@ flowchart LR
 
 ### 通过 npm 启动
 
-安装 Node.js 22 或更新版本后，运行以下命令启动本地编辑器。
+安装 Node.js 22 或更新版本后，在仓库目录中启动编辑器。
 
 ```sh
-npx @hump-office/mind
+npm start
 ```
 
-在浏览器打开 [简体中文](http://127.0.0.1:49382/) 或 [English](http://127.0.0.1:49382/en/)。如果默认端口被占用，可以用 `npx @hump-office/mind --port 8080` 更换端口。
+在浏览器打开 [简体中文](http://127.0.0.1:49382/) 或 [English](http://127.0.0.1:49382/en/)。如果默认端口被占用，可以用 `npm start -- --port 8080` 更换端口。
 
 ### 从源码运行
 
 用 Python 启动仓库中的静态站点。
 
 ```sh
-git clone https://github.com/jenson-zhang-Linghao/hump-office-mind.git
-cd hump-office-mind
+git clone https://github.com/jenson-zhang-Linghao/OwlOffice-mind.git
+cd OwlOffice-mind
 python3 -m http.server 49382 --bind 127.0.0.1 --directory dist
 ```
 
