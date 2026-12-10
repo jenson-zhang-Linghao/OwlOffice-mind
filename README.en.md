@@ -49,13 +49,13 @@ GitHub Pages serves the static application. The browser parses, edits, and packa
 
 ### Run with npm
 
-With Node.js 22 or later, launch the editor from the repository directory.
+With Node.js 22 or later, launch the editor from npm.
 
 ```sh
-npm start
+npx @owloffice/mind
 ```
 
-Open the [English editor](http://127.0.0.1:49382/en/) or the [Chinese editor](http://127.0.0.1:49382/). Use `npm start -- --port 8080` to select a different port.
+Open the [English editor](http://127.0.0.1:49382/en/) or the [Chinese editor](http://127.0.0.1:49382/). Use `npx @owloffice/mind --port 8080` to select a different port.
 
 ### Run from source
 

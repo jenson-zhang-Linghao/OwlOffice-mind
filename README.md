@@ -71,13 +71,13 @@ flowchart LR
 
 ### 通过 npm 启动
 
-安装 Node.js 22 或更新版本后，在仓库目录中启动编辑器。
+安装 Node.js 22 或更新版本后，可通过 npm 启动编辑器。
 
 ```sh
-npm start
+npx @owloffice/mind
 ```
 
-在浏览器打开 [简体中文](http://127.0.0.1:49382/) 或 [English](http://127.0.0.1:49382/en/)。如果默认端口被占用，可以用 `npm start -- --port 8080` 更换端口。
+在浏览器打开 [简体中文](http://127.0.0.1:49382/) 或 [English](http://127.0.0.1:49382/en/)。如果默认端口被占用，可以用 `npx @owloffice/mind --port 8080` 更换端口。
 
 ### 从源码运行
 
