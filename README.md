@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-开源在线脑图编辑器。在浏览器里新建、整理和编辑思维导图，直接打开和保存 XMind（`.xmind`）文件。可以用它梳理项目计划、会议要点或知识结构。
+OwlOffice Mind 是一款开源在线脑图编辑器。在浏览器里新建、整理和编辑思维导图，直接打开和保存 XMind（`.xmind`）文件。可以用它梳理项目计划、会议要点或知识结构。
 
 **[中文 Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/?demo=1)** · [中文编辑器](https://jenson-zhang-linghao.github.io/OwlOffice-mind/) · **[English Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/?demo=1)** · [English Editor](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/)
 

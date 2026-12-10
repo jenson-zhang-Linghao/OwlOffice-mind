@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-An open-source online mind map editor for XMind (`.xmind`) files. Create a mind map or open an existing one, edit it in your browser, and save it as an XMind workbook. Use it to plan a launch, organize meeting notes, or break down a project.
+OwlOffice Mind is an open-source online mind map editor for XMind (`.xmind`) files. Create a mind map or open an existing one, edit it in your browser, and save it as an XMind workbook. Use it to plan a launch, organize meeting notes, or break down a project.
 
 **[Try the English Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/?demo=1)** · [Open the English Editor](https://jenson-zhang-linghao.github.io/OwlOffice-mind/en/) · [中文 Demo](https://jenson-zhang-linghao.github.io/OwlOffice-mind/?demo=1) · [中文编辑器](https://jenson-zhang-linghao.github.io/OwlOffice-mind/)
 
